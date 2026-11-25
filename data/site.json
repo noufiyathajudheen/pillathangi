@@ -1,0 +1,36 @@
+{
+  "collections": [
+    {
+      "slug": "siddha-medicine",
+      "name_ml": "സിദ്ധവൈദ്യം",
+      "name_en": "Siddha medicine",
+      "description_ml": "നാഡിപരിശോധന, മരുന്നുനിർമ്മാണം, ചികിത്സ എന്നിവയെക്കുറിച്ചുള്ള സിദ്ധരുടെ മൂലഗ്രന്ഥങ്ങൾ, മലയാള വ്യാഖ്യാനത്തോടെ.",
+      "description_en": "The Siddhars' source texts on pulse diagnosis, preparing medicines and treating disease, with Malayalam commentary.",
+      "sort_order": 1
+    },
+    {
+      "slug": "varma-therapy",
+      "name_ml": "വർമ്മചികിത്സ",
+      "name_en": "Varma therapy",
+      "description_ml": "ശരീരത്തിലെ മർമ്മസ്ഥാനങ്ങളും അവയുടെ ചികിത്സയും, ആശാൻ പാരമ്പര്യത്തിൽ നിന്ന്.",
+      "description_en": "The body's vital points and how to treat them, from the asan tradition.",
+      "sort_order": 2
+    },
+    {
+      "slug": "kalariyavirai-series",
+      "name_ml": "കളരിയാവിരൈ പരമ്പര",
+      "name_en": "Kalariyavirai series",
+      "description_ml": "കളരി അഭ്യാസത്തോടൊപ്പം പഠിപ്പിച്ചിരുന്ന വിദ്യകളും ചികിത്സകളും, പഴയ താളിയോലകളിൽ നിന്ന് വീണ്ടെടുത്തവ.",
+      "description_en": "Techniques and remedies once taught alongside Kalari practice, recovered from old palm-leaf bundles.",
+      "sort_order": 3
+    }
+  ],
+  "settings": {
+    "whatsapp_number": "919447262817",
+    "free_postage_over": 1000,
+    "upi_id": null,
+    "announcement_ml": "₹1000-ന് മുകളിലുള്ള ഓർഡറുകൾക്ക് ഇന്ത്യയിലെവിടെയും തപാൽ സൗജന്യം",
+    "announcement_en": "Free postage anywhere in India on orders over ₹1000",
+    "blogger_url": "https://pillathaangi.blogspot.com"
+  }
+}
