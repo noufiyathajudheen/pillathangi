@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import "../globals.css";
+import { fontVariables } from "../fonts";
+
+export const metadata: Metadata = {
+  title: { default: "Admin · Pillathaangi", template: "%s · Admin · Pillathaangi" },
+  robots: { index: false, follow: false },
+};
+
+/** Separate root layout for the admin area (English UI, no shop chrome). */
+export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
+  return (
+    <html lang="en" className={fontVariables}>
+      <body className="min-h-dvh bg-paper antialiased">{children}</body>
+    </html>
+  );
+}
