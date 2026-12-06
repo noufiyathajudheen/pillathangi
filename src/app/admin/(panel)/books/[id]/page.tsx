@@ -26,7 +26,7 @@ export default async function EditBook({ params }: PageProps<"/admin/books/[id]"
 
   return (
     <>
-      <p className="mb-2 text-xs"><Link href="/admin/books" className="link-underline">← Books</Link></p>
+      <p className="mb-2 text-sm"><Link href="/admin/books" className="link-underline">Books</Link></p>
       <PageTitle>{b.title_en || b.title_ml}</PageTitle>
       <BookForm
         key={b.updated_at}

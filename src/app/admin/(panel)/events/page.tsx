@@ -17,15 +17,15 @@ export default async function AdminEvents() {
     <>
       <PageTitle actions={<Link href="/admin/events/new" className="btn btn-primary">Add an event</Link>}>Events</PageTitle>
       {events.length === 0 ? (
-        <p className="text-sm text-muted">No events yet.</p>
+        <p className="text-muted">No events yet.</p>
       ) : (
         <ul className="divide-y divide-line border border-line bg-white">
           {events.map((e) => (
             <li key={e.id}>
-              <Link href={`/admin/events/${e.id}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-panel">
+              <Link href={`/admin/events/${e.id}`} className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4 pb-3 hover:bg-panel">
                 <span>
                   {e.title_en || e.title_ml}
-                  <span className="ml-2 text-xs text-muted">{formatDate(e.starts_at, "en")}</span>
+                  <span className="ml-3 text-sm text-muted">{formatDate(e.starts_at, "en")}</span>
                 </span>
                 <span className="space-x-1">
                   {(e.ends_at ?? e.starts_at) < now && <Badge>Past</Badge>}

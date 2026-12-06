@@ -11,10 +11,17 @@ export function CartButton({ label }: { label: string }) {
   const n = mounted ? cartCount(items) : 0;
 
   return (
-    <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-1.5 text-sm hover:text-forest" aria-label={`${label} (${n})`}>
-      <IconBag width={18} height={18} />
-      <span>{label}</span>
-      {n > 0 && <span className="min-w-5 rounded-full bg-forest px-1.5 text-center text-xs leading-5 text-white">{n}</span>}
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      className="flex min-h-11 items-center gap-2 whitespace-nowrap hover:text-white xl:text-lg"
+      aria-label={`${label} (${n})`}
+    >
+      <IconBag width={20} height={20} />
+      <span className="hidden pt-1 xl:inline">{label}</span>
+      {n > 0 && (
+        <span className="min-w-6 rounded-full bg-gold-light px-1.5 pt-0.5 text-center text-sm leading-[1.375rem] text-forest-night tabular-nums">{n}</span>
+      )}
     </button>
   );
 }

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { deleteEvent, saveEvent, type EventInput } from "@/app/admin/actions";
 import { slugify } from "@/lib/format";
+import { IconOut } from "@/components/icons";
 import { Card, Field } from "./ui";
 import { ImageUpload } from "./image-upload";
 
@@ -38,7 +39,7 @@ export function EventForm({ initial }: { initial: EventInput }) {
   }
 
   return (
-    <form onSubmit={save} className="grid gap-6 xl:grid-cols-[1fr_300px]">
+    <form onSubmit={save} className="grid gap-6 xl:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Card title="Event">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -69,7 +70,7 @@ export function EventForm({ initial }: { initial: EventInput }) {
                   setSlugTouched(true);
                   set("slug", slugify(e.target.value));
                 }}
-                className="field font-mono text-sm"
+                className="field"
               />
             </Field>
           </div>
@@ -111,13 +112,13 @@ export function EventForm({ initial }: { initial: EventInput }) {
             Show on the website
           </label>
           <button type="submit" disabled={pending} className="btn btn-primary w-full">{pending ? "Saving…" : "Save"}</button>
-          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-red-700"}`}>{message.text}</p>}
+          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-danger"}`}>{message.text}</p>}
           {ev.id && (
-            <div className="flex justify-between border-t border-line pt-3 text-xs">
-              <Link href={`/ml/events/${initial.slug}`} target="_blank" className="link-underline">View on site ↗</Link>
+            <div className="flex justify-between border-t border-line pt-4 text-sm">
+              <Link href={`/ml/events/${initial.slug}`} target="_blank" className="link-underline">View on site <IconOut className="inline" /></Link>
               <button
                 type="button"
-                className="text-red-700 link-underline"
+                className="text-danger link-underline"
                 onClick={() => {
                   if (window.confirm("Delete this event permanently? This cannot be undone.")) {
                     startTransition(async () => {

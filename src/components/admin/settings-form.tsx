@@ -82,7 +82,7 @@ export function SettingsForm({ initial, books }: { initial: S; books: { slug: st
       </Card>
       <div className="flex items-center gap-4">
         <button type="submit" disabled={pending} className="btn btn-primary">{pending ? "Saving…" : "Save settings"}</button>
-        {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-red-700"}`}>{msg.text}</p>}
+        {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-danger"}`}>{msg.text}</p>}
       </div>
     </form>
   );

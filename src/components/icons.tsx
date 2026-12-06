@@ -14,6 +14,10 @@ export const IconMenu = (p: P) => (<svg {...base} {...p}><path d="M4 7h16M4 12h1
 export const IconMinus = (p: P) => (<svg {...base} width={14} height={14} {...p}><path d="M5 12h14" /></svg>);
 export const IconPlus = (p: P) => (<svg {...base} width={14} height={14} {...p}><path d="M12 5v14M5 12h14" /></svg>);
 export const IconPin = (p: P) => (<svg {...base} {...p}><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>);
+export const IconArrow = (p: P) => (<svg {...base} width={18} height={18} {...p}><path d="M4 12h16M14 6l6 6-6 6" /></svg>);
+export const IconBack = (p: P) => (<svg {...base} width={18} height={18} {...p}><path d="M20 12H4M10 6l-6 6 6 6" /></svg>);
+export const IconOut = (p: P) => (<svg {...base} width={14} height={14} {...p}><path d="M7 17 17 7M9 7h8v8" /></svg>);
+export const IconChevron = (p: P) => (<svg {...base} width={16} height={16} {...p}><path d="m6 9 6 6 6-6" /></svg>);
 export const IconStar = ({ filled = true, ...p }: P & { filled?: boolean }) => (
   <svg width={14} height={14} viewBox="0 0 24 24" aria-hidden {...p}>
     <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" />

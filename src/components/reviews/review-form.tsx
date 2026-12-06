@@ -13,13 +13,13 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
   const startedAt = useRef<HTMLInputElement>(null);
 
   if (state.status === "ok") {
-    return <p className="border-l-2 border-forest bg-white px-4 py-3 text-sm">{t.reviews.thanks}</p>;
+    return <p className="bg-white px-5 pt-5 pb-4 text-lg text-forest">{t.reviews.thanks}</p>;
   }
 
   return (
     <form
       action={action}
-      className="grid gap-4 sm:grid-cols-2"
+      className="grid gap-5 sm:grid-cols-2"
       onFocusCapture={() => {
         if (startedAt.current && !startedAt.current.value) startedAt.current.value = String(Date.now());
       }}
@@ -31,29 +31,29 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <fieldset className="sm:col-span-2">
-        <legend className="mb-1 text-xs text-muted">{t.reviews.rating}</legend>
-        <div className="flex gap-1 text-forest">
+        <legend className="mb-1">{t.reviews.rating}</legend>
+        <div className="flex text-gold-text">
           {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" onClick={() => setRating(n)} aria-label={`${n}`} aria-pressed={rating === n} className="p-0.5">
-              <IconStar width={22} height={22} filled={n <= rating} />
+            <button key={n} type="button" onClick={() => setRating(n)} aria-label={`${t.reviews.rating}: ${n} / 5`} aria-pressed={rating === n} className="grid size-11 place-items-center first:-ml-2">
+              <IconStar width={26} height={26} filled={n <= rating} />
             </button>
           ))}
         </div>
       </fieldset>
-      <label className="text-sm">
-        <span className="mb-1 block text-xs text-muted">{t.reviews.name}</span>
+      <label className="block">
+        <span className="mb-1 block">{t.reviews.name}</span>
         <input name="name" required maxLength={80} className="field" />
       </label>
-      <label className="text-sm">
-        <span className="mb-1 block text-xs text-muted">{t.reviews.town}</span>
+      <label className="block">
+        <span className="mb-1 block">{t.reviews.town}</span>
         <input name="town" maxLength={80} className="field" />
       </label>
-      <label className="text-sm sm:col-span-2">
-        <span className="mb-1 block text-xs text-muted">{t.reviews.role}</span>
+      <label className="block sm:col-span-2">
+        <span className="mb-1 block">{t.reviews.role}</span>
         <input name="role" maxLength={80} className="field" />
       </label>
-      <label className="text-sm sm:col-span-2">
-        <span className="mb-1 block text-xs text-muted">{t.reviews.body}</span>
+      <label className="block sm:col-span-2">
+        <span className="mb-1 block">{t.reviews.body}</span>
         <textarea name="body" required minLength={3} maxLength={2000} rows={4} className="field" />
       </label>
       <div className="flex items-center gap-4 sm:col-span-2">
@@ -61,7 +61,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
           {t.reviews.submit}
         </button>
         {state.status === "error" && (
-          <p className="text-sm text-red-700">{state.message === "rate-limited" ? t.reviews.tooMany : t.reviews.error}</p>
+          <p className="text-danger">{state.message === "rate-limited" ? t.reviews.tooMany : t.reviews.error}</p>
         )}
       </div>
     </form>

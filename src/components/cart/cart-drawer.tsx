@@ -66,7 +66,7 @@ export function CartDrawer({
   return (
     <div className={`fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} inert={!open}>
       <div
-        className={`absolute inset-0 bg-ink/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-forest-deep/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={() => setOpen(false)}
       />
       <div
@@ -75,48 +75,52 @@ export function CartDrawer({
         aria-modal="true"
         aria-label={t.cart.title}
         tabIndex={-1}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-xl outline-none transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white outline-none transition-[translate] duration-500 ease-weave motion-reduce:transition-none ${open ? "translate-x-0 shadow-xl" : "translate-x-full"}`}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-serif text-2xl">{t.cart.title}</h2>
-          <button type="button" onClick={() => setOpen(false)} aria-label={t.cart.close} className="p-1 hover:text-forest">
+        <div className="flex items-center justify-between px-6 pt-5 pb-3">
+          <h2 className="text-3xl">{t.cart.title}</h2>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t.cart.close} className="-mr-2 grid size-11 place-items-center hover:text-forest">
             <IconClose />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5">
-          {repriced && <p className="mt-4 bg-cream px-3 py-2 text-sm">{t.cart.priceChanged}</p>}
+        <span className="kasavu shrink-0" aria-hidden />
+        <div className="flex-1 overflow-y-auto px-6">
+          {repriced && <p className="mt-4 bg-gold/20 px-4 pt-3 pb-2">{t.cart.priceChanged}</p>}
           {items.length === 0 ? (
-            <p className="py-10 text-center text-muted">{t.cart.empty}</p>
+            <div className="py-10">
+              <p className="text-xl">{t.cart.empty}</p>
+              <Link href={`/${locale}/books`} onClick={() => setOpen(false)} className="btn btn-outline mt-6">{t.home.browse}</Link>
+            </div>
           ) : (
             <ul className="divide-y divide-line">
               {items.map((i) => (
-                <li key={i.editionId} className="flex gap-3 py-4">
+                <li key={i.editionId} className="flex gap-4 py-5">
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/${locale}/books/${i.bookSlug}`}
                       onClick={() => setOpen(false)}
-                      className="font-ml-serif leading-snug hover:underline"
+                      className="text-xl leading-snug decoration-gold underline-offset-4 hover:underline"
                     >
                       {pick(locale, i.title_ml, i.title_en)}
                     </Link>
-                    {(i.label_ml || i.label_en) && <p className="text-xs text-muted">{pick(locale, i.label_ml, i.label_en)}</p>}
-                    <div className="mt-2 flex items-center gap-4">
-                      <div className="flex items-center border border-line">
-                        <button type="button" className="grid size-8 place-items-center" aria-label="−" onClick={() => setQty(i.editionId, i.qty - 1)}>
+                    {(i.label_ml || i.label_en) && <p className="text-sm text-muted">{pick(locale, i.label_ml, i.label_en)}</p>}
+                    <div className="mt-3 flex items-center gap-5">
+                      <div className="flex items-center border border-[#788b83]">
+                        <button type="button" className="grid size-11 place-items-center hover:bg-panel" aria-label={t.book.less} onClick={() => setQty(i.editionId, i.qty - 1)}>
                           <IconMinus />
                         </button>
-                        <span className="w-7 text-center text-sm tabular-nums" aria-live="polite">{i.qty}</span>
-                        <button type="button" className="grid size-8 place-items-center" aria-label="+" onClick={() => setQty(i.editionId, i.qty + 1)}>
+                        <span className="w-7 pt-1 text-center tabular-nums" aria-live="polite">{i.qty}</span>
+                        <button type="button" className="grid size-11 place-items-center hover:bg-panel" aria-label={t.book.more} onClick={() => setQty(i.editionId, i.qty + 1)}>
                           <IconPlus />
                         </button>
                       </div>
-                      <button type="button" onClick={() => remove(i.editionId)} className="text-xs text-muted link-underline">
+                      <button type="button" onClick={() => remove(i.editionId)} className="min-h-11 text-sm link-underline">
                         {t.cart.remove}
                       </button>
                     </div>
                   </div>
-                  <p className="text-sm font-medium tabular-nums">{formatPrice(i.price * i.qty)}</p>
+                  <p className="text-lg tabular-nums">{formatPrice(i.price * i.qty)}</p>
                 </li>
               ))}
             </ul>
@@ -124,12 +128,12 @@ export function CartDrawer({
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-line bg-panel px-5 py-4">
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm">{t.cart.total}</span>
-              <span className="font-serif text-2xl tabular-nums">{formatPrice(total)}</span>
+          <div className="bg-panel px-6 pt-5 pb-6">
+            <div className="flex items-center justify-between">
+              <span className="text-lg">{t.cart.total}</span>
+              <span className="text-3xl tabular-nums">{formatPrice(total)}</span>
             </div>
-            {freePostageOver ? <p className="mt-1 text-xs text-muted">{t.cart.freePostage(freePostageOver)}</p> : null}
+            {freePostageOver ? <p className="text-sm text-muted">{t.cart.freePostage(freePostageOver)}</p> : null}
             <a
               href={waLink(whatsappNumber, message)}
               target="_blank"
@@ -139,13 +143,13 @@ export function CartDrawer({
               <IconWhatsApp />
               {t.cart.send}
             </a>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
+            <p className="mt-4 text-sm text-muted">
               {t.cart.fallback(displayPhone(whatsappNumber))}{" "}
-              <button type="button" onClick={() => copy("number")} className="link-underline text-ink">
+              <button type="button" onClick={() => copy("number")} className="link-underline px-1 py-2">
                 {copied === "number" ? t.cart.copied : t.cart.copy}
               </button>
             </p>
-            <button type="button" onClick={() => copy("message")} className="mt-1 text-xs text-ink link-underline">
+            <button type="button" onClick={() => copy("message")} className="mt-1 min-h-11 text-sm link-underline">
               {copied === "message" ? t.cart.copied : t.cart.copyMessage}
             </button>
           </div>

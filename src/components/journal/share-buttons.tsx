@@ -9,23 +9,23 @@ export function ShareButtons({ url, title, locale }: { url: string; title: strin
   const text = encodeURIComponent(`${title}\n${url}`);
 
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="mr-1 text-xs text-muted">{ml ? "പങ്കിടുക" : "Share"}</span>
-      <a href={`https://wa.me/?text=${text}`} target="_blank" rel="noopener" className="btn btn-outline min-h-0 px-3 py-1.5">
-        <IconWhatsApp width={16} height={16} className="text-whatsapp" />
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="mr-1 pt-1">{ml ? "പങ്കിടുക" : "Share"}</span>
+      <a href={`https://wa.me/?text=${text}`} target="_blank" rel="noopener" className="btn btn-outline min-h-11">
+        <IconWhatsApp width={16} height={16} />
         WhatsApp
       </a>
       <a
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener"
-        className="btn btn-outline min-h-0 px-3 py-1.5"
+        className="btn btn-outline min-h-11"
       >
         Facebook
       </a>
       <button
         type="button"
-        className="btn btn-outline min-h-0 px-3 py-1.5"
+        className="btn btn-outline min-h-11"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(url);

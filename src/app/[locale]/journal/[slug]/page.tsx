@@ -7,6 +7,7 @@ import { getFeaturedBook } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 import { JournalSidebar } from "@/components/journal/journal-sidebar";
+import { IconArrow, IconBack } from "@/components/icons";
 import { ShareButtons } from "@/components/journal/share-buttons";
 
 export async function generateStaticParams() {
@@ -58,24 +59,24 @@ export default async function PostPage({ params }: PageProps<"/[locale]/journal/
   };
 
   return (
-    <div className="container-page py-10">
+    <div className="container-page pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted">
-        <Link href={`/${locale}/journal`} className="hover:text-ink">← {t.journal.back}</Link>
+      <nav aria-label="Breadcrumb" className="mb-8">
+        <Link href={`/${locale}/journal`} className="inline-flex min-h-11 items-center gap-2.5 decoration-gold underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.journal.back}</span></Link>
       </nav>
 
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid gap-x-20 gap-y-20 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <article className="min-w-0">
-          <header className="border-b border-line pb-6">
+          <header className="max-w-[46rem]">
             {post.labels.length > 0 && (
               <p className="mb-3 flex flex-wrap gap-2 text-xs">
                 {post.labels.map((l) => (
-                  <span key={l} className="bg-forest/10 px-2 py-0.5 text-forest">{l}</span>
+                  <span key={l} className="bg-panel px-2.5 pt-1 text-sm text-forest">{l}</span>
                 ))}
               </p>
             )}
-            <h1 className="font-serif text-4xl leading-tight md:text-5xl">{post.title}</h1>
-            <p className="mt-4 text-sm text-muted">
+            <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.3] font-light">{post.title}</h1>
+            <p className="mt-4 text-muted">
               <time dateTime={post.published}>{formatDate(post.published, locale, { weekday: "long" })}</time>
               {" · "}
               {t.journal.minRead(post.readMinutes)}
@@ -84,31 +85,31 @@ export default async function PostPage({ params }: PageProps<"/[locale]/journal/
             </p>
           </header>
 
-          <div lang="ml" className="blog-body mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div lang="ml" className="blog-body mt-10 max-w-[46rem]" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-          <footer className="mt-12 space-y-8 border-t border-line pt-6">
+          <footer className="mt-16 max-w-[46rem] space-y-10">
             <ShareButtons url={url} title={post.title} locale={locale} />
 
             {(adjacent.newer || adjacent.older) && (
               <nav aria-label={ml ? "മറ്റു ലേഖനങ്ങൾ" : "More posts"} className="grid gap-4 sm:grid-cols-2">
                 {adjacent.older ? (
-                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group border border-line p-4 hover:border-forest">
-                    <span className="text-xs text-muted">← {ml ? "മുമ്പത്തെ ലേഖനം" : "Older post"}</span>
-                    <span className="mt-1 block font-serif text-lg leading-snug group-hover:underline">{adjacent.older.title}</span>
+                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group bg-panel p-6 pb-5 transition-shadow duration-300 hover:shadow-[inset_0_-4px_0_var(--color-gold)]">
+                    <span className="flex items-center gap-2 text-sm"><IconBack />{ml ? "മുമ്പത്തെ ലേഖനം" : "Older post"}</span>
+                    <span className="mt-2 block text-xl leading-snug">{adjacent.older.title}</span>
                   </Link>
                 ) : (
                   <span />
                 )}
                 {adjacent.newer && (
-                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group border border-line p-4 text-right hover:border-forest">
-                    <span className="text-xs text-muted">{ml ? "അടുത്ത ലേഖനം" : "Newer post"} →</span>
-                    <span className="mt-1 block font-serif text-lg leading-snug group-hover:underline">{adjacent.newer.title}</span>
+                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group bg-panel p-6 pb-5 text-right transition-shadow duration-300 hover:shadow-[inset_0_-4px_0_var(--color-gold)]">
+                    <span className="flex items-center justify-end gap-2 text-sm">{ml ? "അടുത്ത ലേഖനം" : "Newer post"}<IconArrow /></span>
+                    <span className="mt-2 block text-xl leading-snug">{adjacent.newer.title}</span>
                   </Link>
                 )}
               </nav>
             )}
 
-            <p className="text-xs text-muted">
+            <p className="text-sm text-muted [overflow-wrap:anywhere]">
               {t.journal.original}:{" "}
               <a href={post.url} target="_blank" rel="noopener" className="link-underline">
                 {post.url.replace(/^https?:\/\//, "")}

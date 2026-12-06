@@ -47,7 +47,7 @@ function CollectionCard({ initial, count }: { initial: Draft; count: number }) {
           <textarea rows={3} value={c.description_en ?? ""} onChange={(e) => set("description_en", e.target.value)} className="field" />
         </Field>
         <Field label="Web address">
-          <input required value={c.slug} onChange={(e) => set("slug", slugify(e.target.value))} className="field font-mono text-sm" />
+          <input required value={c.slug} onChange={(e) => set("slug", slugify(e.target.value))} className="field" />
         </Field>
         <Field label="Order">
           <input type="number" value={c.sort_order} onChange={(e) => set("sort_order", Number(e.target.value))} className="field" />
@@ -57,7 +57,7 @@ function CollectionCard({ initial, count }: { initial: Draft; count: number }) {
           {c.id && (
             <button
               type="button"
-              className="text-sm text-red-700 link-underline"
+              className="text-sm text-danger link-underline"
               onClick={() => {
                 if (window.confirm(`Delete "${c.name_en}"? Its ${count} books stay on the site without a collection.`)) {
                   start(async () => {
@@ -70,7 +70,7 @@ function CollectionCard({ initial, count }: { initial: Draft; count: number }) {
               Delete
             </button>
           )}
-          {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-red-700"}`}>{msg.text}</p>}
+          {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-danger"}`}>{msg.text}</p>}
         </div>
       </form>
     </Card>

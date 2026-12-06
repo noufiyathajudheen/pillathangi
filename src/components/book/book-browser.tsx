@@ -26,7 +26,7 @@ function haystack(b: Book) {
   );
 }
 
-/** All books on one shelf: search as you type, filter by collection, sort (proposal slide 6). */
+/** All books on one shelf: search as you type, filter by collection, sort. */
 export function BookBrowser({ books, collections, locale }: { books: Book[]; collections: Collection[]; locale: Locale }) {
   const t = getDictionary(locale);
   const router = useRouter();
@@ -74,8 +74,8 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
 
   return (
     <>
-      <div className="flex flex-col gap-3 border-y border-line py-3">
-        <div className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label={t.nav.collections}>
+      <div className="flex flex-col gap-6">
+        <div className="order-last flex gap-8 overflow-x-auto border-b border-line [scrollbar-width:none]" role="tablist" aria-label={t.nav.collections}>
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -86,15 +86,15 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
                 setFilter(tab.id);
                 sync({ c: tab.id });
               }}
-              className={`shrink-0 border-b px-1 py-1.5 mx-1 text-sm whitespace-nowrap ${filter === tab.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+              className={`min-h-12 shrink-0 border-b-[3px] pt-1 text-lg whitespace-nowrap transition-colors ${filter === tab.id ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <label className="flex flex-1 items-center gap-2 border-b border-line sm:max-w-sm">
-            <IconSearch width={16} height={16} className="text-muted" />
+        <div className="flex flex-wrap items-stretch justify-between gap-4">
+          <label className="field flex min-w-64 flex-1 items-center gap-3 py-0! focus-within:border-forest focus-within:outline-2 focus-within:outline-forest sm:max-w-xl">
+            <IconSearch className="shrink-0 text-forest" />
             <span className="sr-only">{t.search.label}</span>
             <input
               type="search"
@@ -104,10 +104,10 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
                 sync({ q: e.target.value });
               }}
               placeholder={t.search.placeholder}
-              className="w-full bg-transparent py-1.5 text-sm outline-none placeholder:text-muted"
+              className="w-full bg-transparent pt-1 outline-none"
             />
           </label>
-          <label className="text-sm">
+          <label className="flex">
             <span className="sr-only">{t.books.sort.label}</span>
             <select
               value={sort}
@@ -115,7 +115,7 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
                 setSort(e.target.value as Sort);
                 sync({ sort: e.target.value });
               }}
-              className="border-b border-line bg-transparent py-1.5 outline-none"
+              className="field"
             >
               <option value="recommended">{t.books.sort.recommended}</option>
               <option value="priceAsc">{t.books.sort.priceAsc}</option>
@@ -126,13 +126,13 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
         </div>
       </div>
 
-      <p className="mt-6 text-xs text-muted" aria-live="polite">{t.books.count(results.length)}</p>
+      <p className="mt-7 text-muted" aria-live="polite">{t.books.count(results.length)}</p>
       {results.length === 0 ? (
-        <p className="py-16 text-center text-muted">{t.books.empty}</p>
+        <p className="py-20 text-xl">{t.books.empty}</p>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10">
           {results.map((b, i) => (
-            <BookCard key={b.id} book={b} locale={locale} priority={i < 5} />
+            <BookCard key={b.id} book={b} locale={locale} priority={i < 4} />
           ))}
         </div>
       )}

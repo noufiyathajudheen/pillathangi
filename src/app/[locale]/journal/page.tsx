@@ -6,6 +6,7 @@ import { getBlogPosts } from "@/lib/blogger";
 import { getFeaturedBook } from "@/lib/data";
 import { JournalSidebar } from "@/components/journal/journal-sidebar";
 import { JournalList } from "@/components/journal/journal-list";
+import { PageHead } from "@/components/page-head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/journal">): Promise<Metadata> {
   const { locale } = await params;
@@ -24,15 +25,15 @@ export default async function JournalPage({ params }: PageProps<"/[locale]/journ
   const items = (posts ?? []).map((p) => ({ ...p, html: undefined }));
 
   return (
-    <div className="container-page py-12">
-      <h1 className="font-serif text-5xl">{t.journal.title}</h1>
-      <p className="mt-3 mb-8 text-muted">{t.journal.intro}</p>
+    <>
+    <PageHead title={t.journal.title} intro={t.journal.intro} />
+    <div className="container-page pt-14">
       {posts === null ? (
-        <p className="border-t border-line py-10 text-muted">{t.journal.unavailable}</p>
+        <p className="max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.journal.unavailable}</p>
       ) : items.length === 0 ? (
-        <p className="border-t border-line py-10 text-muted">{t.journal.empty}</p>
+        <p className="max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.journal.empty}</p>
       ) : (
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="grid gap-x-20 gap-y-20 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0">
             {/* Reads ?m=YYYY-MM from the URL (archive links), so it streams after the shell. */}
             <Suspense>
@@ -43,5 +44,6 @@ export default async function JournalPage({ params }: PageProps<"/[locale]/journ
         </div>
       )}
     </div>
+    </>
   );
 }

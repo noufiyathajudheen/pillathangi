@@ -27,16 +27,16 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <label className="block text-sm">
-        <span className="mb-1 block text-xs text-muted">Email</span>
+    <form onSubmit={onSubmit} className="space-y-5">
+      <label className="block">
+        <span className="mb-1 block">Email</span>
         <input name="email" type="email" autoComplete="email" required className="field" />
       </label>
-      <label className="block text-sm">
-        <span className="mb-1 block text-xs text-muted">Password</span>
+      <label className="block">
+        <span className="mb-1 block">Password</span>
         <input name="password" type="password" autoComplete="current-password" required className="field" />
       </label>
-      {error && <p className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-danger">{error}</p>}
       <button type="submit" disabled={pending} className="btn btn-primary w-full">
         {pending ? "Signing in…" : "Sign in"}
       </button>

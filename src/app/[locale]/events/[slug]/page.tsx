@@ -9,7 +9,7 @@ import { storageUrl } from "@/lib/supabase/env";
 import { waLink } from "@/lib/whatsapp";
 import { SITE_URL } from "@/lib/site";
 import { EventDate } from "@/components/events/event-card";
-import { IconCalendar, IconPin, IconWhatsApp } from "@/components/icons";
+import { IconBack, IconCalendar, IconPin, IconWhatsApp } from "@/components/icons";
 
 export async function generateStaticParams() {
   const events = await getEvents();
@@ -56,42 +56,38 @@ export default async function EventPage({ params }: PageProps<"/[locale]/events/
   };
 
   return (
-    <div className="container-page py-12">
+    <div className="container-page pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted">
-        <Link href={`/${locale}/events`} className="hover:text-ink">← {t.events.back}</Link>
+      <nav aria-label="Breadcrumb" className="mb-8">
+        <Link href={`/${locale}/events`} className="inline-flex min-h-11 items-center gap-2.5 decoration-gold underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.events.back}</span></Link>
       </nav>
-      <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        {poster ? (
+      <div className={`grid gap-x-16 gap-y-10 ${poster ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : "max-w-4xl"}`}>
+        {poster && (
           <a href={poster} target="_blank" rel="noopener" className="relative block aspect-[3/4] overflow-hidden bg-panel">
             <Image src={poster} alt={title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain" priority />
           </a>
-        ) : (
-          <div className="grid aspect-[3/4] place-items-center bg-panel text-sage">
-            <IconCalendar width={48} height={48} />
-          </div>
         )}
         <div>
-          <h1 className="font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
-          <dl className="mt-6 space-y-3 border-y border-line py-5 text-sm">
+          <h1 className="page-title">{title}</h1>
+          <dl className="mt-7 space-y-4 text-lg">
             <div className="flex gap-3">
-              <dt className="text-muted"><IconCalendar width={16} height={16} /><span className="sr-only">{t.events.when}</span></dt>
+              <dt className="pt-1 text-forest"><IconCalendar /><span className="sr-only">{t.events.when}</span></dt>
               <dd><EventDate event={event} locale={locale} /></dd>
             </div>
             {event.venue && (
               <div className="flex gap-3">
-                <dt className="text-muted"><IconPin width={16} height={16} /><span className="sr-only">{t.events.venue}</span></dt>
+                <dt className="pt-1 text-forest"><IconPin /><span className="sr-only">{t.events.venue}</span></dt>
                 <dd>
                   {event.venue}
                   {event.address && <span className="block text-muted">{event.address}</span>}
                   {event.map_url && (
-                    <a href={event.map_url} target="_blank" rel="noopener" className="mt-1 inline-block link-underline">{t.events.map}</a>
+                    <a href={event.map_url} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-11 items-center link-underline">{t.events.map}</a>
                   )}
                 </dd>
               </div>
             )}
           </dl>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <a
               href={waLink(event.contact_phone || settings.whatsapp_number, t.whatsapp.event(title))}
               target="_blank"
@@ -106,7 +102,7 @@ export default async function EventPage({ params }: PageProps<"/[locale]/events/
             )}
           </div>
           {description && (
-            <div className="mt-8 max-w-prose space-y-4 leading-relaxed">
+            <div className="mt-12 max-w-prose space-y-5 text-lg">
               {description.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
             </div>
           )}

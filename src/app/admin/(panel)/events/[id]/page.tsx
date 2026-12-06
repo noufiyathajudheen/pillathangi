@@ -18,7 +18,7 @@ export default async function EditEvent({ params }: PageProps<"/admin/events/[id
 
   return (
     <>
-      <p className="mb-2 text-xs"><Link href="/admin/events" className="link-underline">← Events</Link></p>
+      <p className="mb-2 text-sm"><Link href="/admin/events" className="link-underline">Events</Link></p>
       <PageTitle>{e.title_en || e.title_ml}</PageTitle>
       <EventForm
         key={e.updated_at}

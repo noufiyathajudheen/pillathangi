@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T10:11:29.513Z",
+  "title": "Design System: Pillathaangi Pothakam",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Folio Green",
+        "canonical": "#1f5f4f",
+        "tonalRamp": [
+          "#010f0a",
+          "#042e24",
+          "#185042",
+          "#367362",
+          "#5b9785",
+          "#87bbab",
+          "#b5dbce",
+          "#def5ed"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Showroom Green",
+        "canonical": "#123f34",
+        "tonalRamp": [
+          "#030e0a",
+          "#112c25",
+          "#284d43",
+          "#457064",
+          "#689487",
+          "#92b8ac",
+          "#bcd8cf",
+          "#e2f3ed"
+        ]
+      },
+      "forest-night": {
+        "role": "primary",
+        "displayName": "Night Green",
+        "canonical": "#0d3029",
+        "tonalRamp": [
+          "#050d0b",
+          "#162b26",
+          "#2e4c45",
+          "#4c6e66",
+          "#6f9289",
+          "#97b6ae",
+          "#c0d7d1",
+          "#e4f2ee"
+        ]
+      },
+      "forest-tint": {
+        "role": "tertiary",
+        "displayName": "Forest Kara Tint",
+        "canonical": "#edf4f1",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#242726",
+          "#414644",
+          "#626865",
+          "#858b88",
+          "#aaafad",
+          "#ced2d0",
+          "#ecefee"
+        ]
+      },
+      "maroon": {
+        "role": "tertiary",
+        "displayName": "Varma Maroon",
+        "canonical": "#7a2438",
+        "tonalRamp": [
+          "#1a0307",
+          "#46101d",
+          "#732737",
+          "#9d4556",
+          "#c46978",
+          "#e6939f",
+          "#fdbec5",
+          "#ffe3e7"
+        ]
+      },
+      "maroon-tint": {
+        "role": "tertiary",
+        "displayName": "Maroon Kara Tint",
+        "canonical": "#f8eef0",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2a2526",
+          "#4a4344",
+          "#6c6465",
+          "#8f8788",
+          "#b3acad",
+          "#d5cfd0",
+          "#f1edee"
+        ]
+      },
+      "indigo": {
+        "role": "tertiary",
+        "displayName": "Kalari Indigo",
+        "canonical": "#22406f",
+        "tonalRamp": [
+          "#040b19",
+          "#132644",
+          "#2a456f",
+          "#476698",
+          "#698abe",
+          "#92afde",
+          "#bcd3f6",
+          "#e2f0ff"
+        ]
+      },
+      "indigo-tint": {
+        "role": "tertiary",
+        "displayName": "Indigo Kara Tint",
+        "canonical": "#eef2f8",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#25272a",
+          "#424549",
+          "#63666b",
+          "#86898f",
+          "#abaeb3",
+          "#cfd1d5",
+          "#edeef1"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Deep Foil",
+        "canonical": "#b8892f",
+        "tonalRamp": [
+          "#140800",
+          "#3b2000",
+          "#623c00",
+          "#895c00",
+          "#ae8028",
+          "#cfa762",
+          "#ebcc9a",
+          "#feecce"
+        ]
+      },
+      "gold-light": {
+        "role": "secondary",
+        "displayName": "Foil",
+        "canonical": "#d3ac5c",
+        "tonalRamp": [
+          "#130900",
+          "#372200",
+          "#5e3f00",
+          "#835f00",
+          "#a88334",
+          "#caa968",
+          "#e6ce9f",
+          "#fbedd1"
+        ]
+      },
+      "gold-hover": {
+        "role": "secondary",
+        "displayName": "Bright Foil",
+        "canonical": "#e0bd72",
+        "tonalRamp": [
+          "#120900",
+          "#362300",
+          "#5b4000",
+          "#806109",
+          "#a5843b",
+          "#c7aa6d",
+          "#e4cfa2",
+          "#faedd3"
+        ]
+      },
+      "gold-text": {
+        "role": "secondary",
+        "displayName": "Old Gold",
+        "canonical": "#7a5712",
+        "tonalRamp": [
+          "#130900",
+          "#372200",
+          "#5d3f00",
+          "#825f1e",
+          "#a78346",
+          "#c9a975",
+          "#e6cda7",
+          "#fbecd6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f5f8f6",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252726",
+          "#434644",
+          "#646765",
+          "#878a88",
+          "#acaead",
+          "#d0d1d0",
+          "#eeefee"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "canonical": "#edf4f1",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#242726",
+          "#414644",
+          "#626865",
+          "#858b88",
+          "#aaafad",
+          "#ced2d0",
+          "#ecefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Leaf Ink",
+        "canonical": "#1c2b28",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2927",
+          "#3a4845",
+          "#5a6a67",
+          "#7c8d8a",
+          "#a3b2ae",
+          "#c8d4d1",
+          "#e9f0ef"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Moss Grey",
+        "canonical": "#52635d",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2925",
+          "#3a4944",
+          "#596b64",
+          "#7c8e87",
+          "#a2b2ac",
+          "#c8d4d0",
+          "#e9f0ee"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#c9dbd3",
+        "tonalRamp": [
+          "#080c0a",
+          "#1f2925",
+          "#3b4943",
+          "#5a6a63",
+          "#7d8e86",
+          "#a3b2ab",
+          "#c9d4cf",
+          "#eaf0ed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d9e3de",
+        "tonalRamp": [
+          "#090c0b",
+          "#232825",
+          "#404743",
+          "#606864",
+          "#838c87",
+          "#a8b0ac",
+          "#ccd3d0",
+          "#ecefee"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "#788b83",
+        "tonalRamp": [
+          "#080c0a",
+          "#1e2925",
+          "#3a4943",
+          "#596b63",
+          "#7c8e86",
+          "#a2b2ab",
+          "#c8d4cf",
+          "#e9f1ed"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger Red",
+        "canonical": "#a3262a",
+        "tonalRamp": [
+          "#1d0102",
+          "#4d0409",
+          "#7e191d",
+          "#ab3939",
+          "#d3605c",
+          "#f48c86",
+          "#ffb9b3",
+          "#ffe1dc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline from 1024px, two lines broken at the comma."
+      },
+      "display-compact": {
+        "displayName": "Display (compact)",
+        "purpose": "Home headline below 1024px."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Centred inner-page titles in the showroom head."
+      },
+      "page-title-compact": {
+        "displayName": "Page title (compact)",
+        "purpose": "Page titles below 768px."
+      },
+      "book-title": {
+        "displayName": "Book title",
+        "purpose": "The title on a book's own page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Centred section heads and collection rows."
+      },
+      "feature-title": {
+        "displayName": "Feature title",
+        "purpose": "Book of the month title beside its cover; 1.75rem from 640px."
+      },
+      "collection-name": {
+        "displayName": "Collection name",
+        "purpose": "Home collection names lettered in their kara."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Ordering step numbers in foil."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Book card titles."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Serif name beside the logo roundel."
+      },
+      "price-display": {
+        "displayName": "Price display",
+        "purpose": "Book of the month price, tabular."
+      },
+      "price-display-compact": {
+        "displayName": "Price display (compact)",
+        "purpose": "Book of the month price below 640px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "body-ml": {
+        "displayName": "Body (Malayalam)",
+        "purpose": "Reading text on Malayalam pages."
+      },
+      "article": {
+        "displayName": "Article",
+        "purpose": "Journal posts from 768px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Secondary lines, counts."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Small notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "book-rest",
+        "value": "0 22px 34px -18px rgb(9 32 27 / 0.55), 0 4px 10px -2px rgb(9 32 27 / 0.18)",
+        "purpose": "Every cover larger than a thumbnail."
+      },
+      {
+        "name": "book-lifted",
+        "value": "0 30px 40px -18px rgb(9 32 27 / 0.6), 0 6px 14px -2px rgb(9 32 27 / 0.2)",
+        "purpose": "Cover on hover or focus, with translateY(-4px)."
+      },
+      {
+        "name": "inner-hem",
+        "value": "inset 0 -3px 0 var(--color-gold)",
+        "purpose": "Selected edition and active admin link."
+      },
+      {
+        "name": "drawer",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Cart drawer while open."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-weave",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared easing for every state transition."
+      },
+      {
+        "name": "book-lift",
+        "value": "450ms",
+        "purpose": "Cover lift, shadow and frame brighten."
+      },
+      {
+        "name": "hairline-draw",
+        "value": "800ms",
+        "purpose": "Masthead foil hairline draws in once on load; off under reduced motion."
+      },
+      {
+        "name": "kara-widen",
+        "value": "350ms",
+        "purpose": "Kara band widens 2.5x on row hover."
+      },
+      {
+        "name": "nav-underline",
+        "value": "300ms",
+        "purpose": "Nav underline scales in from the left."
+      },
+      {
+        "name": "drawer-slide",
+        "value": "500ms",
+        "purpose": "Cart drawer; instant under reduced motion."
+      },
+      {
+        "name": "color",
+        "value": "200ms",
+        "purpose": "Button colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on white: order, add to cart on a book page.",
+      "html": "<button class=\"ds-btn-primary\">Add to cart</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.625rem;min-height:3rem;padding:0.75rem 1.5rem 0.5625rem;font-family:Manjari,sans-serif;font-size:1.0625rem;line-height:1.3;border:0;border-radius:0;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;background:#1f5f4f;color:#fff;} .ds-btn-primary:hover{background:#123f34;} .ds-btn-primary:focus-visible{outline:2px solid #1f5f4f;outline-offset:3px;}"
+    },
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "The one foil action on a green field: add the book of the month.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn-gold\">Add to cart</button></div>",
+      "css": ".ds-field{background:#123f34;padding:2rem;} .ds-btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:0.625rem;min-height:3rem;padding:0.75rem 1.5rem 0.5625rem;font-family:Manjari,sans-serif;font-size:1.0625rem;line-height:1.3;border:0;border-radius:0;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;padding:0.75rem 2rem 0.5625rem;background:#d3ac5c;color:#0d3029;} .ds-btn-gold:hover{background:#e0bd72;} .ds-btn-gold:focus-visible{outline:2px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Browse action on a green field.",
+      "html": "<div class=\"ds-field-l\"><button class=\"ds-btn-light\">Browse the books</button></div>",
+      "css": ".ds-field-l{background:#123f34;padding:2rem;} .ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:0.625rem;min-height:3rem;padding:0.75rem 1.5rem 0.5625rem;font-family:Manjari,sans-serif;font-size:1.0625rem;line-height:1.3;border:0;border-radius:0;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;padding:0.75rem 2rem 0.5625rem;background:#fff;color:#123f34;} .ds-btn-light:hover{background:#edf4f1;} .ds-btn-light:focus-visible{outline:2px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on white.",
+      "html": "<button class=\"ds-btn-outline\">Order on WhatsApp</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:0.625rem;min-height:3rem;padding:0.75rem 1.5rem 0.5625rem;font-family:Manjari,sans-serif;font-size:1.0625rem;line-height:1.3;border:0;border-radius:0;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;background:#fff;color:#123f34;border:1px solid #1f5f4f;} .ds-btn-outline:hover{background:#edf4f1;} .ds-btn-outline:focus-visible{outline:2px solid #1f5f4f;outline-offset:3px;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input: white, square, field-line border.",
+      "html": "<input class=\"ds-field-input\" placeholder=\"Search books\">",
+      "css": ".ds-field-input{width:100%;min-height:3rem;border:1px solid #788b83;background:#fff;color:#1c2b28;padding:0.6875rem 0.875rem 0.5rem;font-family:Manjari,sans-serif;font-size:1.0625rem;border-radius:0;} .ds-field-input::placeholder{color:#52635d;} .ds-field-input:hover{border-color:#1f5f4f;} .ds-field-input:focus{border-color:#1f5f4f;outline:2px solid #1f5f4f;outline-offset:-1px;}"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Showroom masthead: white logo roundel, serif wordmark, mist links with a foil underline, closed by a foil hairline.",
+      "html": "<header class=\"ds-mast\"><div class=\"ds-mast-row\"><span class=\"ds-roundel\"></span><span class=\"ds-wordmark\">Pillathaangi</span><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link ds-active\">Books</a><a href=\"#\" class=\"ds-nav-link\">Collections</a><a href=\"#\" class=\"ds-nav-link\">Journal</a></nav></div><span class=\"ds-hair\"></span></header>",
+      "css": ".ds-mast{background:#123f34;color:#fff;padding:0 1.5rem;} .ds-mast-row{display:flex;align-items:center;gap:1rem;height:5.25rem;} .ds-roundel{width:3.125rem;height:3.125rem;border-radius:9999px;background:#fff;} .ds-wordmark{font-family:'Noto Serif Malayalam',serif;font-size:1.625rem;} .ds-nav{display:flex;gap:2rem;margin-left:2rem;} .ds-nav-link{position:relative;display:flex;align-items:center;min-height:2.75rem;padding-top:4px;color:#c9dbd3;text-decoration:none;font-family:Manjari,sans-serif;font-size:1.0625rem;} .ds-nav-link::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:#d3ac5c;transform:scaleX(0);transform-origin:left;transition:transform 300ms cubic-bezier(0.16,1,0.3,1);} .ds-nav-link:hover{color:#fff;} .ds-nav-link:hover::after,.ds-active::after{transform:scaleX(1);} .ds-active{color:#d3ac5c;} .ds-nav-link:focus-visible{outline:2px solid #fff;outline-offset:3px;} .ds-hair{display:block;height:1px;background:color-mix(in srgb,#d3ac5c 70%,transparent);}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "foil-rule",
+      "description": "Centred serif headline over a 4rem foil rule, with a see-all link.",
+      "html": "<div class=\"ds-sh\"><h2 class=\"ds-sh-title\">New titles</h2><span class=\"ds-sh-rule\"></span><a href=\"#\" class=\"ds-sh-more\">See all &rarr;</a></div>",
+      "css": ".ds-sh{display:flex;flex-direction:column;align-items:center;text-align:center;} .ds-sh-title{font-family:'Noto Serif Malayalam',serif;font-weight:400;font-size:clamp(1.875rem,3.2vw,2.75rem);line-height:1.4;margin:0;color:#1c2b28;} .ds-sh-rule{display:block;width:4rem;height:1px;background:#b8892f;margin-top:1.25rem;} .ds-sh-more{margin-top:0.75rem;min-height:2.75rem;display:inline-flex;align-items:center;color:#1f5f4f;text-decoration:underline;text-decoration-color:#b8892f;text-decoration-thickness:1px;text-underline-offset:5px;font-family:Manjari,sans-serif;} .ds-sh-more:hover{text-decoration-thickness:2px;} .ds-sh-more:focus-visible{outline:2px solid #1f5f4f;outline-offset:3px;}"
+    },
+    {
+      "name": "House Cover",
+      "kind": "card",
+      "refersTo": "house-cover",
+      "description": "Cloth in the collection kara, double foil frame, centred serif lettering, soft cast shadow that lifts on hover.",
+      "html": "<a href=\"#\" class=\"ds-cover\"><span class=\"ds-cover-ml\">സിദ്ധ വൈദ്യം</span><span class=\"ds-cover-en\">Siddha Medicine</span><span class=\"ds-cover-rule\"></span><span class=\"ds-cover-au\">ഗ്രന്ഥകർത്താവ്</span></a>",
+      "css": ".ds-cover{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:12rem;aspect-ratio:2/3;padding:17% 12% 12%;background:#1f5f4f;color:#fff;font-family:'Noto Serif Malayalam',serif;text-decoration:none;box-shadow:0 22px 34px -18px rgb(9 32 27 / 0.55),0 4px 10px -2px rgb(9 32 27 / 0.18);transition:transform 450ms cubic-bezier(0.16,1,0.3,1),box-shadow 450ms cubic-bezier(0.16,1,0.3,1);} .ds-cover::before,.ds-cover::after{content:'';position:absolute;pointer-events:none;transition:border-color 450ms cubic-bezier(0.16,1,0.3,1);} .ds-cover::before{inset:5%;border:1px solid #d3ac5c;} .ds-cover::after{inset:6.6%;border:1px solid color-mix(in srgb,#d3ac5c 55%,transparent);} .ds-cover:hover,.ds-cover:focus-visible{transform:translateY(-4px);box-shadow:0 30px 40px -18px rgb(9 32 27 / 0.6),0 6px 14px -2px rgb(9 32 27 / 0.2);} .ds-cover:hover::after,.ds-cover:focus-visible::after{border-color:#d3ac5c;} .ds-cover:focus-visible{outline:2px solid #1f5f4f;outline-offset:3px;} .ds-cover-ml{color:#d3ac5c;font-size:1.3rem;line-height:1.36;} .ds-cover-en{margin-top:0.5rem;font-size:0.7rem;font-style:italic;color:rgb(255 255 255 / 0.85);} .ds-cover-rule{display:block;width:20%;height:1px;background:#d3ac5c;margin-top:0.9rem;} .ds-cover-au{margin-top:auto;color:#d3ac5c;font-size:0.65rem;}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Hairline rail; active tab has a 3px gold underline and forest text.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-on\">About</button><button class=\"ds-tab\">Contents</button><button class=\"ds-tab\">Reviews</button></div>",
+      "css": ".ds-tabs{display:flex;gap:2.25rem;border-bottom:1px solid #d9e3de;} .ds-tab{margin-bottom:-1px;min-height:3rem;padding:4px 0 0;background:none;border:0;border-bottom:3px solid transparent;color:#52635d;font-family:Manjari,sans-serif;font-size:1.125rem;cursor:pointer;transition:color 150ms;} .ds-tab:hover{color:#1c2b28;} .ds-tab-on{border-bottom-color:#b8892f;color:#1f5f4f;} .ds-tab:focus-visible{outline:2px solid #1f5f4f;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Folio Edition",
+    "overview": "The shop is a fine-press edition house. Every book is presented the way a collector's edition is: cloth in its collection's colour, lettered and framed in gold foil, lying on the page with a soft physical shadow. The site moves between two rooms. The showroom is a deep-green field (the masthead, the first viewport, every inner page head, the ordering steps, the footer) where type is white, secondary text is mist and every accent is foil. The reading rooms are white, with ink text, quiet hairlines and generous space.\n\nGold is foil, never paint. It appears as 1px hairlines, a short rule under a heading, a double frame on a cover, lettering on cloth, an underline, and one gold button on green. Each collection owns one cloth colour (its kara: forest, maroon or indigo) that follows it onto covers, rows, page fields and tints. Malayalam leads; a book serif carries titles and headings in both scripts, and Manjari carries running text and controls.\n\nThe character is composed, collected and calm: centred headings, symmetric section heads, few elements per screen, and books as the only objects with depth.",
+    "keyCharacteristics": [
+      "Deep-green showroom fields alternating with white reading rooms",
+      "Gold as foil: 1px hairlines, a 4rem rule under centred headings, double cover frames",
+      "House covers in the collection's kara with a double foil frame and centred serif lettering",
+      "Noto Serif Malayalam for display (light 300 and regular 400), Manjari for body",
+      "Square corners everywhere except the logo roundel and count pills",
+      "Books are the only lifted objects: a soft cast shadow that deepens as they rise 4px on hover"
+    ],
+    "rules": [
+      {
+        "name": "The Foil Rule",
+        "body": "Gold is a 1px line, a frame, lettering or one button on green. It is never a band, slab or background field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Golds Rule",
+        "body": "On green, gold is gold-light. On white, lines use gold and type uses gold-text. Gold-light never sets type on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kara Rule",
+        "body": "A collection has one colour and it follows the collection everywhere: its name, its row border, its covers, its page field and its tint. Foil still frames the covers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "The serif sets titles, headings, the wordmark, numerals and cover lettering; Manjari sets everything read or pressed. Display weight is light (300) for the largest titles and regular (400) below; headings are never bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seated Line Rule",
+        "body": "Manjari rides high in its line box. Labels in rows, tabs and links take 4px of top padding, and buttons and fields carry more padding above than below, so text sits optically centred.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Objects Rule",
+        "body": "Books are the only things that cast shadows. Thumbnails turn the lift off.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open every page in the showroom and let white reading rooms follow.",
+      "Do keep gold to 1px lines, frames, lettering and the one gold button on green.",
+      "Do use gold-light on green, gold for lines on white and gold-text for gold type on white.",
+      "Do centre section heads over a 4rem foil rule.",
+      "Do take a collection's colour and tint from its kara mapping, on every surface.",
+      "Do lead with Malayalam, with English titles beneath in muted text.",
+      "Do set titles and headings in the serif at 300 or 400, and everything read or pressed in Manjari.",
+      "Do use the shared weave easing (cubic-bezier(0.16, 1, 0.3, 1)), and drop the draw-in and drawer slide under reduced motion.",
+      "Do keep the healing-hands logo unchanged, on its white roundel."
+    ],
+    "donts": [
+      "Don't lay gold as a band, slab or background field.",
+      "Don't round the corners of controls, panels, images or covers; only the logo roundel and count pills are round.",
+      "Don't cast shadows from cards, buttons or panels; only books lift.",
+      "Don't bold headings or add a third typeface.",
+      "Don't box catalogue books, posts or events in cards.",
+      "Don't use maroon or indigo apart from the collection each belongs to."
+    ]
+  }
+}

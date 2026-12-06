@@ -12,51 +12,53 @@ export function SiteHeader({ locale, settings }: { locale: Locale; settings: Set
   const t = getDictionary(locale);
   const announcement = pick(locale, settings.announcement_ml, settings.announcement_en);
   const base = `/${locale}`;
+  const links = [
+    { href: `${base}/books`, label: t.nav.books },
+    { href: `${base}/collections`, label: t.nav.collections },
+    { href: `${base}/journal`, label: t.nav.journal },
+    { href: `${base}/events`, label: t.nav.events },
+    { href: `${base}/about`, label: t.nav.about },
+  ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-      <div className="border-b border-line">
-        <div className="container-page flex min-h-8 items-center justify-between gap-4 py-1">
-          <p className="truncate text-xs text-muted">{announcement}</p>
-          <LanguageSwitch locale={locale} />
-        </div>
-      </div>
-      <div className="container-page flex h-14 items-center gap-6 md:h-16">
-        <Link href={base} className="flex shrink-0 items-center gap-2" aria-label={t.brand}>
-          <Image src="/brand/mark.png" alt="" width={32} height={32} className="size-8" priority />
-          <span className="font-serif text-xl tracking-wide text-ink md:text-2xl">Pillathaangi</span>
-        </Link>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-          <NavLink href={`${base}/books`}>{t.nav.books}</NavLink>
-          <NavLink href={`${base}/collections`}>{t.nav.collections}</NavLink>
-          <NavLink href={`${base}/journal`}>{t.nav.journal}</NavLink>
-          <NavLink href={`${base}/events`}>{t.nav.events}</NavLink>
-          <NavLink href={`${base}/about`}>{t.nav.about}</NavLink>
-        </nav>
-        <div className="ml-auto flex items-center gap-5">
-          <form action={`${base}/books`} role="search" className="hidden items-center gap-2 border-b border-line xl:flex">
-            <IconSearch width={16} height={16} className="text-muted" />
-            <input
-              name="q"
-              type="search"
-              placeholder={t.search.placeholder}
-              aria-label={t.search.label}
-              className="w-48 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted"
-            />
-          </form>
-          <Link href={`${base}/books`} className="xl:hidden" aria-label={t.search.label}>
-            <IconSearch />
+    <>
+      {announcement && <p className="bg-forest-night px-5 pt-2 pb-1 text-center text-sm text-mist">{announcement}</p>}
+      <header className="showroom on-cloth z-30 lg:sticky lg:top-0">
+        <div className="container-page flex h-16 items-center gap-x-3 sm:gap-x-5 lg:h-[5.25rem] xl:gap-x-8">
+          <Link href={base} className="flex min-h-11 shrink-0 items-center gap-2 sm:gap-3" aria-label={t.brand}>
+            <span className="grid size-11 place-items-center rounded-full bg-white lg:size-[3.125rem]">
+              <Image src="/brand/mark.png" alt="" width={46} height={46} className="size-9 lg:size-10" priority />
+            </span>
+            <span lang={locale} className="pt-1 font-display text-xl lg:text-[1.625rem]">
+              {locale === "ml" ? "പിള്ളതാങ്ങി" : t.brand}
+            </span>
           </Link>
-          <div className="hidden md:block">
-            <CartButton label={t.nav.cart} />
+          <nav className="hidden items-center gap-x-4 lg:flex xl:gap-x-9" aria-label="Main">
+            {links.map((l) => (
+              <NavLink key={l.href} href={l.href}>{l.label}</NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-x-1 text-gold-light sm:gap-x-3 xl:gap-x-5">
+            <Link href={`${base}/books`} className="grid size-11 place-items-center text-gold-light hover:text-white" aria-label={t.search.label}>
+              <IconSearch />
+            </Link>
+            <LanguageSwitch locale={locale} />
+            <div className="hidden lg:block">
+              <CartButton label={t.nav.cart} />
+            </div>
           </div>
         </div>
-      </div>
-      <nav className="container-page flex gap-5 overflow-x-auto pb-2 text-sm md:hidden" aria-label="Sections">
-        <NavLink href={`${base}/collections`}>{t.nav.collections}</NavLink>
-        <NavLink href={`${base}/events`}>{t.nav.events}</NavLink>
-        <NavLink href={`${base}/about`}>{t.nav.about}</NavLink>
-      </nav>
-    </header>
+        <nav className="container-page flex gap-7 overflow-x-auto [scrollbar-width:none] lg:hidden" aria-label="Sections">
+          {links
+            .filter((l) => !/\/(books|journal)$/.test(l.href))
+            .map((l) => (
+              <NavLink key={l.href} href={l.href}>{l.label}</NavLink>
+            ))}
+        </nav>
+        <div className="container-page">
+          <span className="kasavu weave-in" aria-hidden />
+        </div>
+      </header>
+    </>
   );
 }

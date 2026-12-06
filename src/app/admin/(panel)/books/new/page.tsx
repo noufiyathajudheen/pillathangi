@@ -15,7 +15,7 @@ export default async function NewBook() {
 
   return (
     <>
-      <p className="mb-2 text-xs"><Link href="/admin/books" className="link-underline">← Books</Link></p>
+      <p className="mb-2 text-sm"><Link href="/admin/books" className="link-underline">Books</Link></p>
       <PageTitle>Add a book</PageTitle>
       <BookForm
         collections={(collections ?? []) as Collection[]}

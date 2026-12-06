@@ -87,30 +87,30 @@ export default async function BookPage({ params }: PageProps<"/[locale]/books/[s
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(book, locale)).replace(/</g, "\\u003c") }}
       />
-      <div className="container-page pt-8 pb-16">
-        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted">
-          <Link href={`/${locale}/books`} className="hover:text-ink">{t.book.breadcrumbBooks}</Link>
+      <div className="container-page pt-6 pb-24">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-sm">
+          <Link href={`/${locale}/books`} className="inline-flex min-h-11 items-center pt-1 decoration-gold underline-offset-[5px] hover:underline">{t.book.breadcrumbBooks}</Link>
           {book.collection && (
             <>
-              <span className="mx-2">/</span>
-              <Link href={`/${locale}/collections/${book.collection.slug}`} className="hover:text-ink">
+              <span className="mx-2.5 pt-1 text-gold-text" aria-hidden>/</span>
+              <Link href={`/${locale}/collections/${book.collection.slug}`} className="inline-flex min-h-11 items-center pt-1 decoration-gold underline-offset-[5px] hover:underline">
                 {pick(locale, book.collection.name_ml, book.collection.name_en)}
               </Link>
             </>
           )}
-          <span className="mx-2">/</span>
-          <span className="text-ink">{primaryTitle(locale, book)}</span>
+          <span className="mx-2.5 pt-1 text-gold-text" aria-hidden>/</span>
+          <span className="pt-1 text-muted">{primaryTitle(locale, book)}</span>
         </nav>
 
-        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-          <div className="bg-panel px-10 py-12 sm:px-16 md:sticky md:top-32 md:self-start">
-            <div className="mx-auto max-w-64">
-              <BookCover book={book} size="lg" priority sizes="256px" />
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-20">
+          <div className="showroom flex flex-col items-center px-10 py-10 sm:py-14 lg:sticky lg:top-32 lg:self-start lg:px-14 lg:py-20">
+            <div className="group w-full max-w-52 sm:max-w-64 lg:max-w-72">
+              <BookCover book={book} priority sizes="320px" />
             </div>
             {gallery.length > 0 && (
               <div className="mt-6 flex justify-center gap-3">
                 {gallery.map((g) => (
-                  <a key={g.id} href={g.url!} target="_blank" rel="noopener" className="relative block size-16 overflow-hidden border border-line bg-white">
+                  <a key={g.id} href={g.url!} target="_blank" rel="noopener" className="relative block size-16 overflow-hidden border border-gold-light/50 bg-white">
                     <Image src={g.url!} alt={g.alt ?? ""} fill sizes="64px" className="object-cover" />
                   </a>
                 ))}
@@ -119,12 +119,12 @@ export default async function BookPage({ params }: PageProps<"/[locale]/books/[s
           </div>
 
           <div>
-            <h1 lang={locale === "en" && book.title_en ? "en" : "ml"} className="font-ml-serif text-3xl leading-tight md:text-4xl">
+            <h1 lang={locale === "en" && book.title_en ? "en" : "ml"} className="font-display text-[clamp(2.125rem,4vw,3.375rem)] leading-[1.3] font-light">
               {primaryTitle(locale, book)}
             </h1>
-            {second && <p className="mt-2 font-serif text-xl italic text-muted">{second}</p>}
-            {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
-            <dl className="mt-4 space-y-1 text-sm">
+            {second && <p className="mt-2 text-2xl text-muted">{second}</p>}
+            {subtitle && <p className="mt-2 text-xl">{subtitle}</p>}
+            <dl className="mt-6 space-y-1 text-lg">
               {book.contributors.map((c, i) => (
                 <div key={i} className="flex gap-2">
                   <dt className="text-muted">{t.book.roles[c.role]}:</dt>
@@ -133,7 +133,7 @@ export default async function BookPage({ params }: PageProps<"/[locale]/books/[s
               ))}
             </dl>
 
-            <div className="mt-6 border-t border-line pt-6">
+            <div className="mt-9">
               <BuyBox
                 locale={locale}
                 book={book}
@@ -143,25 +143,25 @@ export default async function BookPage({ params }: PageProps<"/[locale]/books/[s
             </div>
 
             {specs.length > 0 && (
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6 sm:grid-cols-4">
+              <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-5">
                 {specs.map((s) => (
                   <div key={s.label}>
-                    <dt className="text-xs text-muted">{s.label}</dt>
-                    <dd className="text-sm">{s.value}</dd>
+                    <dt className="text-sm text-muted">{s.label}</dt>
+                    <dd className="text-xl tabular-nums">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             )}
-            <p className="mt-4 text-xs text-muted">{t.book.postage(settings.free_postage_over)}</p>
+            <p className="mt-6 text-muted">{t.book.postage(settings.free_postage_over)}</p>
 
-            <div className="mt-10">
+            <div className="mt-14">
               <BookTabs
                 tabs={[
                   {
                     id: "about",
                     label: t.book.about,
                     content: (
-                      <div lang={description === book.description_ml ? "ml" : "en"} className="max-w-prose space-y-4 leading-relaxed">
+                      <div lang={description === book.description_ml ? "ml" : "en"} className="max-w-prose space-y-5 text-lg">
                         {(description ?? "").split(/\n{2,}/).map((p, i) => (
                           <p key={i}>{p}</p>
                         ))}
@@ -173,7 +173,7 @@ export default async function BookPage({ params }: PageProps<"/[locale]/books/[s
                     label: t.book.contents,
                     content:
                       book.contents.length > 0 ? (
-                        <ol className="max-w-prose list-decimal space-y-1.5 pl-6">
+                        <ol className="max-w-prose list-decimal space-y-2 pl-7 text-lg marker:text-gold-text">
                           {book.contents.map((c, i) => (
                             <li key={i}>{pick(locale, c.title_ml, c.title_en)}</li>
                           ))}

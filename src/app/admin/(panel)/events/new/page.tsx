@@ -9,7 +9,7 @@ export default async function NewEvent() {
   await requireAdmin();
   return (
     <>
-      <p className="mb-2 text-xs"><Link href="/admin/events" className="link-underline">← Events</Link></p>
+      <p className="mb-2 text-sm"><Link href="/admin/events" className="link-underline">Events</Link></p>
       <PageTitle>Add an event</PageTitle>
       <EventForm
         initial={{

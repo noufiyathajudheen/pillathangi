@@ -1,32 +1,21 @@
-import { Cormorant_Garamond, Hanken_Grotesk, Noto_Sans_Malayalam, Noto_Serif_Malayalam } from "next/font/google";
+import { Manjari, Noto_Serif_Malayalam } from "next/font/google";
 
-export const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+/**
+ * Folio Edition type: a book serif for titles and headings, Manjari for running text and controls.
+ * Both keep traditional Malayalam orthography and carry matching Latin.
+ */
+export const manjari = Manjari({
+  subsets: ["latin", "latin-ext", "malayalam"],
+  weight: ["400", "700"],
+  variable: "--font-manjari",
   display: "swap",
 });
 
-export const notoSerifMl = Noto_Serif_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-serif-ml",
+export const serif = Noto_Serif_Malayalam({
+  subsets: ["latin", "latin-ext", "malayalam"],
+  weight: ["300", "400", "500"],
+  variable: "--font-serif-ml",
   display: "swap",
 });
 
-export const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-hanken",
-  display: "swap",
-});
-
-export const notoSansMl = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-sans-ml",
-  display: "swap",
-});
-
-export const fontVariables = [cormorant, notoSerifMl, hanken, notoSansMl].map((f) => f.variable).join(" ");
+export const fontVariables = `${manjari.variable} ${serif.variable}`;

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { deleteBook, saveBook, type BookInput } from "@/app/admin/actions";
 import { slugify } from "@/lib/format";
+import { IconOut } from "@/components/icons";
 import { Card, Field } from "./ui";
 import { ImageUpload } from "./image-upload";
 import type { Collection } from "@/lib/types";
@@ -60,7 +61,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
   }
 
   return (
-    <form onSubmit={save} className="grid gap-6 xl:grid-cols-[1fr_300px]">
+    <form onSubmit={save} className="grid gap-6 xl:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         <Card title="Basics">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -70,7 +71,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                 required
                 value={book.title_ml}
                 onChange={(e) => set("title_ml", e.target.value)}
-                className="field font-ml-serif"
+                className="field"
               />
             </Field>
             <Field label="Title (English / transliterated)">
@@ -97,7 +98,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                   setSlugTouched(true);
                   set("slug", slugify(e.target.value));
                 }}
-                className="field font-mono text-sm"
+                className="field"
               />
             </Field>
             <Field label="Collection">
@@ -125,7 +126,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
         >
           {book.contributors.length === 0 && <p className="text-sm text-muted">No one added yet.</p>}
           {book.contributors.map((c, i) => (
-            <div key={i} className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_180px_auto]">
+            <div key={i} className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_180px_auto]">
               <Field label="Name (Malayalam)">
                 <input lang="ml" required value={c.name_ml} onChange={(e) => setList<Contributor>("contributors", (l) => l.map((x, j) => (j === i ? { ...x, name_ml: e.target.value } : x)))} className="field" />
               </Field>
@@ -137,7 +138,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                   {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
                 </select>
               </Field>
-              <button type="button" onClick={() => setList<Contributor>("contributors", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-red-700 link-underline">
+              <button type="button" onClick={() => setList<Contributor>("contributors", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-danger link-underline">
                 Remove
               </button>
             </div>
@@ -160,7 +161,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
             One row for a single book. For a book sold in parts, add a row per part and one for the full set (label each row).
           </p>
           {book.editions.map((e, i) => (
-            <div key={e.id ?? `new-${i}`} className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_110px_100px_auto_auto]">
+            <div key={e.id ?? `new-${i}`} className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_110px_100px_auto_auto]">
               <Field label="Label (Malayalam)">
                 <input lang="ml" placeholder="e.g. ഒന്നാംഭാഗം" value={e.label_ml ?? ""} onChange={(ev) => setList<Edition>("editions", (l) => l.map((x, j) => (j === i ? { ...x, label_ml: ev.target.value } : x)))} className="field" />
               </Field>
@@ -177,7 +178,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                 <input type="checkbox" checked={e.in_stock} onChange={(ev) => setList<Edition>("editions", (l) => l.map((x, j) => (j === i ? { ...x, in_stock: ev.target.checked } : x)))} className="accent-forest" />
                 In stock
               </label>
-              <button type="button" onClick={() => setList<Edition>("editions", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-red-700 link-underline">
+              <button type="button" onClick={() => setList<Edition>("editions", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-danger link-underline">
                 Remove
               </button>
             </div>
@@ -197,7 +198,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
         </Card>
 
         <Card title="Details">
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Field label="Language">
               <input value={book.language} onChange={(e) => set("language", e.target.value)} className="field" />
             </Field>
@@ -233,13 +234,13 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
           <button type="submit" disabled={pending} className="btn btn-primary w-full">
             {pending ? "Saving…" : "Save"}
           </button>
-          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-red-700"}`}>{message.text}</p>}
+          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-danger"}`}>{message.text}</p>}
           {book.id && (
-            <div className="flex justify-between border-t border-line pt-3 text-xs">
-              <Link href={`/ml/books/${initial.slug}`} target="_blank" className="link-underline">View on site ↗</Link>
+            <div className="flex justify-between border-t border-line pt-4 text-sm">
+              <Link href={`/ml/books/${initial.slug}`} target="_blank" className="link-underline">View on site <IconOut className="inline" /></Link>
               <button
                 type="button"
-                className="text-red-700 link-underline"
+                className="text-danger link-underline"
                 onClick={() => {
                   if (window.confirm("Delete this book permanently? Its reviews are deleted too. This cannot be undone.")) {
                     start(async () => {

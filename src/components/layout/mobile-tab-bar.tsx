@@ -7,7 +7,9 @@ import { cartCount, useCart } from "@/stores/cart";
 import { IconBag, IconBook, IconHome, IconPen } from "@/components/icons";
 import type { Locale } from "@/lib/types";
 
-/** Bottom tab bar on phones: Home, Books, Journal, Cart (proposal slide 11). */
+const item = "relative flex flex-1 flex-col items-center gap-1 border-t-2 pt-2 pb-1 text-[13px] leading-snug";
+
+/** Bottom tab bar on phones and small tablets: Home, Books, Journal, Cart. */
 export function MobileTabBar({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const pathname = usePathname() ?? "";
@@ -23,31 +25,26 @@ export function MobileTabBar({ locale }: { locale: Locale }) {
       <Link
         href={href}
         aria-current={active ? "page" : undefined}
-        className={`flex flex-1 flex-col items-center gap-0.5 border-t-2 pt-2 pb-1 text-[11px] ${active ? "border-ink text-ink" : "border-transparent text-muted"}`}
+        className={`${item} ${active ? "border-gold text-forest" : "border-line text-muted"}`}
       >
-        <Icon width={20} height={20} />
+        <Icon width={22} height={22} />
         {label}
       </Link>
     );
   };
 
   return (
-    <nav
-      aria-label="Tabs"
-      className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
-    >
+    <nav aria-label="Tabs" className="fixed inset-x-0 bottom-0 z-30 flex bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
       {tab(base, t.nav.home, IconHome, true)}
       {tab(`${base}/books`, t.nav.books, IconBook)}
       {tab(`${base}/journal`, t.nav.journal, IconPen)}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="relative flex flex-1 flex-col items-center gap-0.5 border-t-2 border-transparent pt-2 pb-1 text-[11px] text-muted"
-      >
-        <IconBag width={20} height={20} />
+      <button type="button" onClick={() => setOpen(true)} className={`${item} border-line text-muted`}>
+        <IconBag width={22} height={22} />
         {t.nav.cart}
         {n > 0 && (
-          <span className="absolute top-1 left-1/2 ml-2 min-w-4 rounded-full bg-forest px-1 text-center text-[10px] leading-4 text-white">{n}</span>
+          <span className="absolute top-0.5 left-1/2 ml-2 min-w-5 rounded-full bg-forest px-1 pt-0.5 text-center text-xs leading-[1.125rem] text-white tabular-nums">
+            {n}
+          </span>
         )}
       </button>
     </nav>

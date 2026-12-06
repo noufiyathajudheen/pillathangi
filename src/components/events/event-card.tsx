@@ -14,29 +14,33 @@ export function EventDate({ event, locale }: { event: SiteEvent; locale: Locale 
 export function EventCard({ event, locale }: { event: SiteEvent; locale: Locale }) {
   const poster = storageUrl(event.poster_path);
   return (
-    <Link href={`/${locale}/events/${event.slug}`} className="group grid grid-cols-[96px_1fr] gap-4 border-t border-line py-5 sm:grid-cols-[128px_1fr]">
-      <div className="relative aspect-[3/4] overflow-hidden bg-panel">
-        {poster ? (
-          <Image src={poster} alt="" fill sizes="128px" className="object-cover" />
-        ) : (
-          <div className="grid h-full place-items-center text-sage">
-            <IconCalendar width={28} height={28} />
+    <Link
+      href={`/${locale}/events/${event.slug}`}
+      className="kara-row group block"
+    >
+      <div className={`grid items-center gap-5 py-7 ${poster ? "grid-cols-[96px_1fr] sm:grid-cols-[150px_1fr] sm:gap-9" : ""}`}>
+        {poster && (
+          <div className="relative aspect-[3/4] overflow-hidden bg-panel">
+            <Image src={poster} alt="" fill sizes="150px" className="object-cover" />
           </div>
         )}
-      </div>
-      <div className="space-y-1.5">
-        <p className="flex items-center gap-1.5 text-xs text-muted">
-          <IconCalendar width={14} height={14} />
-          <EventDate event={event} locale={locale} />
-        </p>
-        <h3 className="font-serif text-xl leading-snug group-hover:underline">{pick(locale, event.title_ml, event.title_en)}</h3>
-        {event.venue && (
-          <p className="flex items-center gap-1.5 text-sm text-muted">
-            <IconPin width={14} height={14} />
-            {event.venue}
+        <div>
+          <h3 className="text-2xl leading-snug decoration-gold underline-offset-4 group-hover:underline sm:text-3xl">
+            {pick(locale, event.title_ml, event.title_en)}
+          </h3>
+          <p className="mt-3 flex items-center gap-2.5">
+            <IconCalendar width={18} height={18} className="shrink-0 text-forest" />
+            <span className="pt-1"><EventDate event={event} locale={locale} /></span>
           </p>
-        )}
+          {event.venue && (
+            <p className="mt-1 flex items-center gap-2.5">
+              <IconPin width={18} height={18} className="shrink-0 text-forest" />
+              <span className="pt-1">{event.venue}</span>
+            </p>
+          )}
+        </div>
       </div>
+      <span className="kara" aria-hidden />
     </Link>
   );
 }

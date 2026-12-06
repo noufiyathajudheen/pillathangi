@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
 import { getEventsSplit } from "@/lib/data";
+import { IconChevron } from "@/components/icons";
 import { EventCard } from "@/components/events/event-card";
+import { PageHead } from "@/components/page-head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/events">): Promise<Metadata> {
   const { locale } = await params;
@@ -18,21 +20,20 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
   const { upcoming, past } = await getEventsSplit();
 
   return (
-    <div className="container-page max-w-4xl py-12">
-      <h1 className="font-serif text-5xl">{t.events.title}</h1>
-      <p className="mt-3 text-muted">{t.events.intro}</p>
-
-      <h2 className="mt-12 mb-2 font-serif text-2xl">{t.events.upcoming}</h2>
+    <>
+    <PageHead title={t.events.title} intro={t.events.intro} />
+    <div className="container-page">
+      <h2 className="section-title mt-16">{t.events.upcoming}</h2>
       {upcoming.length === 0 ? (
-        <p className="border-t border-line py-8 text-muted">{t.events.none}</p>
+        <p className="mt-4 max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.events.none}</p>
       ) : (
         upcoming.map((e) => <EventCard key={e.id} event={e} locale={locale} />)
       )}
 
       {past.length > 0 && (
-        <details className="mt-12 border-t border-line pt-4">
-          <summary className="cursor-pointer font-serif text-2xl">{t.events.past} ({past.length})</summary>
-          <div className="mt-4 opacity-80">
+        <details className="mt-20">
+          <summary className="section-title flex items-center gap-4"><IconChevron className="size-6 text-gold-text" />{t.events.past} ({past.length})</summary>
+          <div className="mt-4">
             {past.map((e) => (
               <EventCard key={e.id} event={e} locale={locale} />
             ))}
@@ -40,5 +41,6 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
         </details>
       )}
     </div>
+    </>
   );
 }

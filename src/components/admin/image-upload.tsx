@@ -58,7 +58,7 @@ export function ImageUpload({
 
   return (
     <div>
-      <p className="mb-1 text-xs text-muted">{label}</p>
+      <p className="mb-1 text-sm text-muted">{label}</p>
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -76,23 +76,23 @@ export function ImageUpload({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={url} alt="" className="h-full w-full object-cover" />
         ) : (
-          <button type="button" onClick={() => input.current?.click()} className="grid h-full w-full place-items-center p-4 text-center text-xs text-muted">
+          <button type="button" onClick={() => input.current?.click()} className="grid h-full w-full place-items-center p-4 text-center text-sm text-muted">
             {busy ? "Uploading…" : "Drop an image here or click to choose"}
           </button>
         )}
         {busy && url && <div className="absolute inset-0 grid place-items-center bg-white/70 text-xs">Uploading…</div>}
       </div>
-      <div className="mt-2 flex gap-3 text-xs">
+      <div className="mt-2 flex gap-4 text-sm">
         <button type="button" onClick={() => input.current?.click()} className="link-underline">
           {url ? "Replace" : "Choose image"}
         </button>
         {url && (
-          <button type="button" onClick={() => onChange(null)} className="text-red-700 link-underline">
+          <button type="button" onClick={() => onChange(null)} className="text-danger link-underline">
             Remove
           </button>
         )}
       </div>
-      {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-xs text-danger">{error}</p>}
       <input ref={input} type="file" accept="image/*" className="hidden" onChange={(e) => handle(e.target.files?.[0])} />
     </div>
   );

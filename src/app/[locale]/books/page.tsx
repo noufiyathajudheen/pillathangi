@@ -5,6 +5,7 @@ import { getDictionary, isLocale } from "@/i18n/dictionaries";
 import { getBooks, getCollections } from "@/lib/data";
 import { BookBrowser } from "@/components/book/book-browser";
 import { BookCard } from "@/components/book/book-card";
+import { PageHead } from "@/components/page-head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/books">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,13 +21,13 @@ export default async function BooksPage({ params }: PageProps<"/[locale]/books">
   const [books, collections] = await Promise.all([getBooks(), getCollections()]);
 
   return (
-    <div className="container-page py-12">
-      <h1 className="font-serif text-5xl">{t.books.title}</h1>
-      <p className="mt-3 mb-8 text-muted">{t.books.intro}</p>
+    <>
+    <PageHead title={t.books.title} intro={t.books.intro} />
+    <div className="container-page pt-10">
       {/* The browser reads ?q= from the URL, so it renders after the static grid on first load. */}
       <Suspense
         fallback={
-          <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10">
             {books.map((b) => (
               <BookCard key={b.id} book={b} locale={locale} />
             ))}
@@ -36,5 +37,6 @@ export default async function BooksPage({ params }: PageProps<"/[locale]/books">
         <BookBrowser books={books} collections={collections} locale={locale} />
       </Suspense>
     </div>
+    </>
   );
 }

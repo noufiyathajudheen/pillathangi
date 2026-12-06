@@ -26,10 +26,10 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
 
   if (book.status === "forthcoming" || !edition) {
     return (
-      <div className="space-y-4">
-        <p className="text-sm text-muted">{t.book.forthcomingNote}</p>
-        <a href={waLink(whatsappNumber, t.whatsapp.reserve(title))} target="_blank" rel="noopener" className="btn btn-outline w-full">
-          <IconWhatsApp className="text-whatsapp" />
+      <div className="space-y-5">
+        <p className="text-lg">{t.book.forthcomingNote}</p>
+        <a href={waLink(whatsappNumber, t.whatsapp.reserve(title))} target="_blank" rel="noopener" className="btn btn-primary w-full sm:w-auto">
+          <IconWhatsApp />
           {t.book.reserveWhatsApp}
         </a>
       </div>
@@ -41,53 +41,64 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
   const single = `${title}${label ? ` (${label})` : ""} x ${qty} = ${formatPrice(edition.price_inr * qty)}`;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-baseline gap-3">
-        <p className="font-serif text-4xl tabular-nums">{formatPrice(edition.price_inr)}</p>
-        <p className="text-xs text-muted">{available ? t.book.inStock : t.book.outOfStock}</p>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <p className="text-5xl leading-none tabular-nums">{formatPrice(edition.price_inr)}</p>
+        <p className={available ? "text-forest" : "text-danger"}>{available ? t.book.inStock : t.book.outOfStock}</p>
       </div>
 
       {book.editions.length > 1 && (
         <fieldset>
-          <legend className="mb-2 text-xs text-muted">{t.book.edition}</legend>
+          <legend className="mb-2">{t.book.edition}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {book.editions.map((e) => (
               <label
                 key={e.id}
-                className={`flex cursor-pointer items-center justify-between gap-2 border px-3 py-2 text-sm ${e.id === editionId ? "border-forest bg-forest/5" : "border-line hover:border-ink"} ${e.in_stock ? "" : "opacity-50"}`}
+                className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 border px-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest ${e.id === editionId ? "border-forest bg-panel shadow-[inset_0_-3px_0_var(--color-gold)]" : "border-line hover:border-forest"}`}
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-3">
                   <input
                     type="radio"
                     name="edition"
                     value={e.id}
                     checked={e.id === editionId}
                     onChange={() => setEditionId(e.id)}
-                    className="accent-forest"
+                    className="size-4 shrink-0 accent-forest"
                   />
-                  {editionLabel(locale, e)}
+                  <span className="pt-1">{editionLabel(locale, e)}</span>
                 </span>
-                <span className="tabular-nums">{formatPrice(e.price_inr)}</span>
+                <span className="pt-1 tabular-nums">{formatPrice(e.price_inr)}</span>
               </label>
             ))}
           </div>
         </fieldset>
       )}
 
-      <div className="flex gap-3">
-        <div className="flex items-center border border-line" aria-label={t.book.quantity}>
-          <button type="button" className="grid size-11 place-items-center" aria-label="−" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+      <div className="flex flex-wrap gap-3">
+        <div className="flex items-center border border-[#788b83]" role="group" aria-label={t.book.quantity}>
+          <button
+            type="button"
+            className="grid size-12 place-items-center hover:bg-panel disabled:text-muted/50"
+            aria-label={t.book.less}
+            disabled={qty <= 1}
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+          >
             <IconMinus />
           </button>
-          <span className="w-8 text-center tabular-nums" aria-live="polite">{qty}</span>
-          <button type="button" className="grid size-11 place-items-center" aria-label="+" onClick={() => setQty((q) => Math.min(99, q + 1))}>
+          <span className="w-8 pt-1 text-center tabular-nums" aria-live="polite">{qty}</span>
+          <button
+            type="button"
+            className="grid size-12 place-items-center hover:bg-panel"
+            aria-label={t.book.more}
+            onClick={() => setQty((q) => Math.min(99, q + 1))}
+          >
             <IconPlus />
           </button>
         </div>
         <button
           type="button"
           disabled={!available}
-          className="btn btn-primary flex-1"
+          className="btn btn-primary min-w-48 flex-1"
           onClick={() => {
             add(
               {
@@ -107,16 +118,17 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
         >
           {t.book.addToCart}
         </button>
+        <a
+          href={waLink(whatsappNumber, t.whatsapp.single(single))}
+          target="_blank"
+          rel="noopener"
+          aria-disabled={!available}
+          className={`btn btn-outline flex-1 basis-full ${available ? "" : "pointer-events-none opacity-50"}`}
+        >
+          <IconWhatsApp />
+          {t.book.orderWhatsApp}
+        </a>
       </div>
-      <a
-        href={waLink(whatsappNumber, t.whatsapp.single(single))}
-        target="_blank"
-        rel="noopener"
-        className={`btn btn-outline w-full ${available ? "" : "pointer-events-none opacity-50"}`}
-      >
-        <IconWhatsApp className="text-whatsapp" />
-        {t.book.orderWhatsApp}
-      </a>
     </div>
   );
 }

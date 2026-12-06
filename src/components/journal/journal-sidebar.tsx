@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { archiveMonths, type BlogPost } from "@/lib/blogger";
 import { formatDate, formatPrice, lowestPrice, primaryTitle } from "@/lib/format";
+import { IconChevron } from "@/components/icons";
+import { PostImage } from "./post-image";
 import { BookCover } from "@/components/book/book-cover";
 import type { Book, Locale } from "@/lib/types";
 
@@ -27,23 +29,18 @@ export function JournalSidebar({
   const years = [...new Set(months.map((m) => m.year))];
 
   return (
-    <aside className="space-y-10 text-sm">
+    <aside className="space-y-14">
       <section>
-        <h2 className="mb-3 border-b border-line pb-2 font-serif text-xl">{ml ? "പുതിയ ലേഖനങ്ങൾ" : "Recent posts"}</h2>
-        <ul className="space-y-4">
+        <h2 className="mb-5 text-2xl">{ml ? "പുതിയ ലേഖനങ്ങൾ" : "Recent posts"}</h2>
+        <ul className="space-y-5">
           {recent.map((p) => (
             <li key={p.id}>
-              <Link href={`/${locale}/journal/${p.slug}`} className="group grid grid-cols-[56px_1fr] gap-3">
-                <span className="block aspect-square overflow-hidden bg-panel">
-                  {p.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-                  )}
-                </span>
+              <Link href={`/${locale}/journal/${p.slug}`} className="group flex items-start justify-between gap-4">
                 <span>
-                  <span className="line-clamp-2 leading-snug group-hover:underline">{p.title}</span>
-                  <span className="text-xs text-muted">{formatDate(p.published, locale)}</span>
+                  <span className="line-clamp-2 leading-snug decoration-gold underline-offset-4 group-hover:underline">{p.title}</span>
+                  <span className="mt-1 block text-sm text-muted">{formatDate(p.published, locale)}</span>
                 </span>
+                {p.image && <PostImage src={p.image} className="size-14 shrink-0" />}
               </Link>
             </li>
           ))}
@@ -52,32 +49,33 @@ export function JournalSidebar({
 
       {book && (
         <section>
-          <h2 className="mb-3 border-b border-line pb-2 font-serif text-xl">{ml ? "ഈ മാസത്തെ പുസ്തകം" : "Book of the month"}</h2>
-          <Link href={`/${locale}/books/${book.slug}`} className="group grid grid-cols-[72px_1fr] gap-3">
-            <BookCover book={book} size="sm" sizes="72px" />
+          <h2 className="mb-5 text-2xl">{ml ? "ഈ മാസത്തെ പുസ്തകം" : "Book of the month"}</h2>
+          <Link href={`/${locale}/books/${book.slug}`} className="group grid grid-cols-[96px_1fr] gap-5">
+            <BookCover book={book} sizes="96px" />
             <span>
-              <span className="font-ml-serif leading-snug group-hover:underline">{primaryTitle(locale, book)}</span>
+              <span className="text-lg leading-snug decoration-gold underline-offset-4 group-hover:underline">{primaryTitle(locale, book)}</span>
               {lowestPrice(book) !== null && <span className="mt-1 block">{formatPrice(lowestPrice(book)!)}</span>}
-              <span className="mt-2 inline-block text-xs text-forest link-underline">{ml ? "പുസ്തകം കാണുക" : "View the book"}</span>
+              <span className="mt-3 inline-block text-forest link-underline">{ml ? "പുസ്തകം കാണുക" : "View the book"}</span>
             </span>
           </Link>
         </section>
       )}
 
       <section>
-        <h2 className="mb-3 border-b border-line pb-2 font-serif text-xl">{ml ? "ആർക്കൈവ്" : "Archive"}</h2>
+        <h2 className="mb-5 text-2xl">{ml ? "ആർക്കൈവ്" : "Archive"}</h2>
         <div className="space-y-2">
           {years.map((y, i) => (
             <details key={y} open={i === 0}>
-              <summary className="cursor-pointer py-1 font-medium">
-                {y} <span className="text-muted">({months.filter((m) => m.year === y).reduce((s, m) => s + m.count, 0)})</span>
+              <summary className="flex min-h-11 items-center gap-2.5 text-lg">
+                <IconChevron className="text-gold-text" />
+                <span className="pt-1">{y} <span className="text-muted">({months.filter((m) => m.year === y).reduce((s, m) => s + m.count, 0)})</span></span>
               </summary>
-              <ul className="mt-1 space-y-1 pl-4">
+              <ul className="mb-3 pl-[1.625rem]">
                 {months
                   .filter((m) => m.year === y)
                   .map((m) => (
                     <li key={m.key}>
-                      <Link href={`/${locale}/journal?m=${m.key}`} className="text-muted hover:text-ink hover:underline">
+                      <Link href={`/${locale}/journal?m=${m.key}`} className="inline-flex min-h-9 items-center decoration-gold underline-offset-4 hover:underline">
                         {monthName(m.year, m.month, locale)} ({m.count})
                       </Link>
                     </li>

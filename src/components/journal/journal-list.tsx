@@ -37,13 +37,13 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
   return (
     <>
       {monthLabel && (
-        <p className="mb-6 flex items-center gap-3 bg-panel px-4 py-2 text-sm">
+        <p className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-1 bg-panel px-5 pt-3 pb-2">
           {locale === "ml" ? `${monthLabel}-ലെ ലേഖനങ്ങൾ (${filtered.length})` : `Posts from ${monthLabel} (${filtered.length})`}
-          <Link href={pathname} className="ml-auto text-xs link-underline">{locale === "ml" ? "എല്ലാം കാണുക" : "Show all"}</Link>
+          <Link href={pathname} className="ml-auto inline-flex min-h-11 items-center link-underline">{locale === "ml" ? "എല്ലാം കാണുക" : "Show all"}</Link>
         </p>
       )}
       {labels.length > 0 && (
-        <div className="-mx-1 mb-8 flex gap-1 overflow-x-auto [scrollbar-width:none] border-y border-line py-3">
+        <div className="mb-10 flex gap-8 overflow-x-auto border-b border-line [scrollbar-width:none]">
           {[null, ...labels].map((l) => (
             <button
               key={l ?? "all"}
@@ -52,7 +52,7 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
                 setLabel(l);
                 setShown(PAGE);
               }}
-              className={`mx-1 shrink-0 border-b px-1 py-1 text-sm whitespace-nowrap ${label === l ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+              className={`min-h-12 shrink-0 border-b-[3px] pt-1 text-lg whitespace-nowrap ${label === l ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
             >
               {l ?? t.journal.all}
             </button>
@@ -60,9 +60,9 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
         </div>
       )}
       {lead && (
-        <div className="grid gap-10 xl:grid-cols-[1.3fr_1fr]">
-          <PostCard post={lead} locale={locale} large />
-          <div className="space-y-6">
+        <div className="grid gap-11">
+          <PostCard post={lead} locale={locale} large={Boolean(lead.image)} />
+          <div className="space-y-11">
             {rest.slice(0, 3).map((p) => (
               <PostCard key={p.id} post={p} locale={locale} />
             ))}
@@ -70,14 +70,14 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
         </div>
       )}
       {rest.length > 3 && (
-        <div className="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-2">
+        <div className="mt-11 space-y-11">
           {rest.slice(3, shown).map((p) => (
             <PostCard key={p.id} post={p} locale={locale} />
           ))}
         </div>
       )}
       {rest.length > shown && (
-        <div className="mt-10 text-center">
+        <div className="mt-14">
           <button type="button" onClick={() => setShown((n) => n + PAGE)} className="btn btn-outline">
             {locale === "ml" ? "കൂടുതൽ കാണുക" : "Show more"}
           </button>
