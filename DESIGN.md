@@ -29,17 +29,18 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 ## Rules
 - Paper and ink carry the page. The press green is a signal: the primary button, links, focus, the cart count. Never a background field.
 - Malayalam leads. The Latin faces carry no Malayalam, so every Malayalam character falls through to Noto Serif Malayalam; `:lang(ml)` loosens line height and steps the small sizes up.
-- Structure comes from rules, never boxes: hairlines between rows, a double rule under the header and every page head, a 2px ink bar over a closing panel. Square corners, no shadows.
-- A collection's binding colour appears only on its covers (band, rule, imprint) and on its page's double rule.
-- House covers are title pages: paper, the binding band, the collection, the title in the book serif, a double rule, the author, the imprint. An uploaded cover photo replaces the whole thing.
-- Section heads sit left with their "see all" link at the right edge, a hairline under both. Inner pages open on a Banner head: title left, its one line right, a double rule beneath.
+- Structure comes from single hairlines, never double rules or heavy bars: one under the header and every page head, one between rows. Panels are a step of paper (`paper-2`) with no border. Square corners, no shadows.
+- A collection's binding colour appears only on its covers (band, rule, imprint), as the 3px top edge of its panel on the home page, and as the 3px bar under its page head.
+- House covers are title pages: paper, the binding band, the collection, the title in the book serif, a single rule, the author, the imprint. An uploaded cover photo replaces the whole thing.
+- Section heads sit left with their "see all" link at the right edge, a hairline under both. Inner pages open on a Banner head: title left, its one line right, a hairline beneath.
+- Home order: hero (headline, one line, browse; the book of the month in a paper-2 panel), the three collections as panels, new titles, journal, events, then how to order on the `accent-tint` band that runs into the footer.
 - Prices, counts and page numbers are set in the listings face (`agate`), tabular.
 - The admin takes the same tokens and controls on a light sidebar (`paper-2`); no green surfaces.
 
 ## Controls
 - Primary: press green fill, paper text, Zilla Slab 700 · square · 48px (`btn btn-primary`)
-- Strong secondary: ink fill (`btn-ink`) for "Browse the books"
-- Quiet: ruled top and bottom in ink, no fill (`btn-outline`); boxed for toolbars and the admin (`btn-box`)
+- Strong secondary: ink fill (`btn-ink`), used sparingly
+- Quiet: a 1px ink outline, no fill (`btn-outline`); a lighter box for toolbars and the admin (`btn-box`)
 - Fields: square, 1px `field` border, 48px, a 2px focus ring in `focus`
 
 ## Motion

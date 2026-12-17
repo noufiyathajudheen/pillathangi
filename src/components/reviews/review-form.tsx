@@ -17,7 +17,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
 
   if (state.status === "ok") {
     return (
-      <div className="border-y border-rule-2 bg-paper-2 px-6 py-14 text-center text-ink" role="status">
+      <div className="bg-paper-2 px-6 py-14 text-center text-ink" role="status">
                 <p className="mx-auto max-w-md font-display text-xl leading-relaxed text-accent">{t.reviews.thanks}</p>
       </div>
     );
@@ -30,7 +30,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
     <form
       action={action}
       aria-busy={pending}
-      className="grid border-y border-rule-2 bg-paper text-left text-ink lg:grid-cols-[20rem_minmax(0,1fr)]"
+      className="grid border border-rule bg-paper text-left text-ink lg:grid-cols-[20rem_minmax(0,1fr)]"
       onFocusCapture={() => {
         if (startedAt.current && !startedAt.current.value) startedAt.current.value = String(Date.now());
       }}
@@ -44,7 +44,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
       {/* The side panel: what this is, how it is handled, and the rating. */}
       <div className="border-rule bg-paper px-6 py-8 sm:px-10 sm:py-10 max-lg:border-b lg:border-r">
         <h3 className="font-display text-[1.75rem] leading-snug">{t.reviews.write}</h3>
-        <span className="rule-double my-5 w-12" aria-hidden />
+        <span className="rule-hair my-5 w-12" aria-hidden />
         <p className="text-muted">{t.reviews.invite}</p>
         <p className="mt-3 text-sm text-muted">{t.reviews.moderated}</p>
 

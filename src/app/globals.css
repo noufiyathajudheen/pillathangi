@@ -2,10 +2,10 @@
  * hero: Counter (/), Banner (inner pages) · nav: banner over a sticky search bar · footer: colophon block · imagery: the product (typeset house covers; real cover photos replace them) · signature: the book of the month as a printed listing, its title-page cover beside its particulars and the price set large
  * axes: light/slab-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a catalogue grid fits any bookshop; the covers are set as title pages in each collection's binding colour, so the shelf could only be this press's */
-/* Hallmark · waive 44c · inner pages open on a Banner head over a double rule · books, journal and collections lead with their own list straight under the title, so the shelf shows on the first screen */
+/* Hallmark · waive 44c · inner pages open on a Banner head over a hairline · books, journal and collections lead with their own list straight under the title, so the shelf shows on the first screen */
 /* Hallmark · waive 77 · the Banner head band is title plus one line by design · on inner pages the catalogue, rows or article directly below carries the mass */
 /* Hallmark · waive 78 · journal sidebar heads at 22px are panel labels beside the posts · the page's own section heads stay at section size */
-/* Hallmark · waive 59 · an inner page's Banner head and the list under it are one section · the double rule parts the books, collections and journal from their titles by design */
+/* Hallmark · waive 59 · on inner pages the PageHead and the list under it are one section · a rule-hair under the page-title parts the books, collections and journal lists from their head */
 /* Hallmark · waive 49b · the book of the month link is the Malayalam title itself · at 320px the title wraps like any heading rather than being cut */
 
 @import "tailwindcss";
@@ -14,7 +14,7 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Newsprint for a Malayalam press: pale paper, near-black ink, hairlines and double rules,
+ * Newsprint for a Malayalam press: pale paper, near-black ink, hairlines,
  * square corners, and the press's own green as the one signal (links, focus, the primary control).
  * Each collection keeps a binding colour, used only on its covers and its marker rule.
  */
@@ -76,14 +76,6 @@
   max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-/* The heaviest divider the paper owns: two 1px lines 2px apart. */
-@utility rule-double {
-  display: block;
-  box-sizing: content-box;
-  height: 2px;
-  border-block: 1px solid var(--color-rule-2);
 }
 
 @utility rule-hair {
@@ -182,8 +174,8 @@
 
 /* The quiet partner: ruled top and bottom in ink, no fill. */
 @utility btn-outline {
-  border-color: var(--color-ink) transparent;
-  border-width: 1px 0;
+  border-color: var(--color-ink);
+  border-width: 1px;
   color: var(--color-ink);
   background: transparent;
   &:hover:not(:disabled) {
@@ -321,9 +313,8 @@
   }
   .house-cover-rule {
     display: block;
-    box-sizing: content-box;
-    height: 0.6cqw;
-    border-block: 1px solid var(--bind);
+    height: 1px;
+    background: var(--bind);
   }
   .book-lift {
     transition: transform var(--dur-long) var(--ease-out);

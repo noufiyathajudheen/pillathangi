@@ -114,7 +114,7 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
         </nav>
 
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-20">
-          <div className="flex flex-col items-center border-y border-rule-2 bg-paper-2 px-10 py-10 sm:py-14 lg:sticky lg:top-28 lg:self-start lg:px-14 lg:py-16">
+          <div className="flex flex-col items-center bg-paper-2 px-10 py-10 sm:py-14 lg:sticky lg:top-28 lg:self-start lg:px-14 lg:py-16">
             <div className="w-full max-w-52 sm:max-w-64 lg:max-w-72">
               <BookCover book={book} priority sizes="320px" lift={false} />
             </div>
@@ -144,7 +144,7 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
               ))}
             </dl>
 
-            <div className="mt-9 border-t-2 border-ink pt-7">
+            <div className="mt-9 border-t border-rule pt-7">
               <BuyBox
                 locale={locale}
                 book={book}

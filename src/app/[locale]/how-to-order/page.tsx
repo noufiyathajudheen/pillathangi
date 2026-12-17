@@ -37,7 +37,7 @@ export default async function HowToOrderPage({ params }: PageProps<"/[locale]/ho
       </ol>
       <Link href={`/${locale}/books`} className="btn btn-ink mt-10">{t.home.browse}</Link>
       </div>
-      <div className="border-y border-rule-2 bg-paper-2 p-8 sm:p-10 lg:col-span-5 lg:self-start">
+      <div className="bg-paper-2 p-8 sm:p-10 lg:col-span-5 lg:self-start">
       <h2 className="text-[1.5rem]">{t.howToOrder.payment}</h2>
       <p className="mt-2 text-ink-2">{t.howToOrder.paymentBody(settings.upi_id)}</p>
       <h2 className="mt-9 text-[1.5rem]">{t.howToOrder.postage}</h2>

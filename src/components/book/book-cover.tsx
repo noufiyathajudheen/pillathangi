@@ -14,7 +14,7 @@ type CoverBook = Pick<Book, "title_ml" | "title_en" | "cover_path" | "sort_order
 /** The series sets every title at one size; a title steps down only when its longest word cannot fit. */
 function titleSize(title: string) {
   // The units were measured in Manjari; the bold book serif sets about a fifth wider.
-  return Math.min(13, fitToWidth(title, 78, false) * 0.8);
+  return Math.min(10.5, fitToWidth(title, 78, false) * 0.8);
 }
 
 /**
@@ -75,7 +75,7 @@ export function BookCover({
               {contributorName("ml", author)}
             </p>
           )}
-          <p lang="ml" className="mt-auto hidden font-display text-[5.6cqw] font-bold text-[var(--bind)] @min-[9rem]:block">പിള്ളതാങ്ങി</p>
+          <p lang="ml" className="mt-auto hidden pt-[5cqw] font-display text-[5.6cqw] font-bold text-[var(--bind)] @min-[9rem]:block">പിള്ളതാങ്ങി</p>
         </div>
       </div>
     </div>

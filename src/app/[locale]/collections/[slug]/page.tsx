@@ -61,7 +61,7 @@ async function CollectionContent({ params }: { params: PageProps<"/[locale]/coll
           </div>
           <p className="lead text-ink-2 lg:col-span-5 lg:pb-2">{pick(locale, c.description_ml, c.description_en)}</p>
         </div>
-        <span className="rule-double border-[var(--bind)]" aria-hidden />
+        <span className="block h-[3px] bg-[var(--bind)]" aria-hidden />
       </div>
       <div className="container-page pt-12">
         <div className="grid grid-cols-2 gap-x-[var(--gap-columns)] gap-y-12 sm:grid-cols-3 lg:grid-cols-4">

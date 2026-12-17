@@ -18,8 +18,7 @@ export function SiteFooter({ locale, settings }: { locale: Locale; settings: Set
     { href: `${base}/about`, label: t.nav.about },
   ];
   return (
-    <footer className="mt-[var(--section-gap)] bg-paper-2 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
-      <span className="rule-double" aria-hidden />
+    <footer className="mt-[var(--section-gap)] border-t border-rule bg-paper-2 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="container-page grid gap-x-8 gap-y-12 pt-16 pb-14 md:grid-cols-12 lg:pt-20">
         <div className="md:col-span-4">
           <Image

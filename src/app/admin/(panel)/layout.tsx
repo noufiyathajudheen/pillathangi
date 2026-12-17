@@ -34,14 +34,14 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
           <Image src="/brand/mark.png" alt="" width={34} height={34} />
           <span className="pt-1 font-display text-xl font-bold">Pillathaangi</span>
         </div>
-        <span className="mx-5 block rule-double" aria-hidden />
+        <span className="mx-5 rule-hair" aria-hidden />
         <nav className="flex gap-1 overflow-x-auto p-3 md:flex-col md:pt-5" aria-label="Admin">
           {NAV.map((n) => (
             <Suspense key={n.href} fallback={<span className="flex min-h-11 items-center px-4 pt-1 whitespace-nowrap">{n.label}</span>}>
               <AdminNavLink {...n} />
             </Suspense>
           ))}
-          <a href="/ml" target="_blank" className="flex min-h-10 items-center gap-2 border-l-2 border-transparent px-4 pt-1 whitespace-nowrap text-accent hover:bg-paper-3 md:mt-5">
+          <a href="/ml" target="_blank" className="flex min-h-10 items-center gap-2 border-l-2 border-transparent px-4 pt-1 whitespace-nowrap text-accent hover:bg-paper-3 active:bg-paper-3 active:text-accent-2 md:mt-5">
             View site <IconOut />
           </a>
         </nav>

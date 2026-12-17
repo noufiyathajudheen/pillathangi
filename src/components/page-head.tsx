@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** The opening of an inner page: the title set large at the left, its one line beside it, a double rule beneath. */
+/** The opening of an inner page: the title set large at the left, its one line beside it, a hairline beneath. */
 export function PageHead({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <div className="container-page pt-12 lg:pt-16">
@@ -9,7 +9,7 @@ export function PageHead({ title, intro, children }: { title: string; intro?: Re
         {intro && <p className="lead text-ink-2 lg:col-span-5 lg:pb-2">{intro}</p>}
         {children}
       </div>
-      <span className="rule-double" aria-hidden />
+      <span className="rule-hair" aria-hidden />
     </div>
   );
 }

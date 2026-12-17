@@ -104,7 +104,7 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
             {(adjacent.newer || adjacent.older) && (
               <nav aria-label={ml ? "മറ്റു ലേഖനങ്ങൾ" : "More posts"} className="grid gap-4 sm:grid-cols-2">
                 {adjacent.older ? (
-                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group border-y border-rule-2 p-6 pb-5 transition-colors hover:bg-paper-2">
+                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group border border-rule p-6 pb-5 transition-colors hover:bg-paper-2">
                     <span className="flex items-center gap-2 text-sm"><IconBack />{ml ? "മുമ്പത്തെ ലേഖനം" : "Older post"}</span>
                     <span className="mt-2 block font-display text-xl leading-snug font-bold">{adjacent.older.title}</span>
                   </Link>
@@ -112,7 +112,7 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
                   <span />
                 )}
                 {adjacent.newer && (
-                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group border-y border-rule-2 p-6 pb-5 text-right transition-colors hover:bg-paper-2">
+                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group border border-rule p-6 pb-5 text-right transition-colors hover:bg-paper-2">
                     <span className="flex items-center justify-end gap-2 text-sm">{ml ? "അടുത്ത ലേഖനം" : "Newer post"}<IconArrow /></span>
                     <span className="mt-2 block font-display text-xl leading-snug font-bold">{adjacent.newer.title}</span>
                   </Link>

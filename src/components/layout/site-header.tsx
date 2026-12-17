@@ -58,7 +58,7 @@ export function SiteHeader({ locale, settings }: { locale: Locale; settings: Set
             ))}
         </nav>
         <div className="container-page">
-          <span className="rule-double" aria-hidden />
+          <span className="rule-hair" aria-hidden />
         </div>
       </header>
     </>
