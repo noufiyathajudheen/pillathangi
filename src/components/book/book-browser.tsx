@@ -75,7 +75,7 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
   return (
     <>
       <div className="flex flex-col gap-6">
-        <div className="order-last flex gap-8 overflow-x-auto border-b border-line [scrollbar-width:none]" role="tablist" aria-label={t.nav.collections}>
+        <div className="order-last flex gap-8 overflow-x-auto border-b border-rule [scrollbar-width:none]" role="tablist" aria-label={t.nav.collections}>
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -86,15 +86,15 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
                 setFilter(tab.id);
                 sync({ c: tab.id });
               }}
-              className={`min-h-12 shrink-0 border-b-[3px] pt-1 text-lg whitespace-nowrap transition-colors ${filter === tab.id ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
+              className="tab text-lg"
             >
               {tab.label}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-stretch justify-between gap-4">
-          <label className="field flex min-w-64 flex-1 items-center gap-3 py-0! focus-within:border-forest focus-within:outline-2 focus-within:outline-forest sm:max-w-xl">
-            <IconSearch className="shrink-0 text-forest" />
+          <label className="field flex min-w-64 flex-1 items-center gap-3 py-0! focus-within:border-focus focus-within:outline-2 focus-within:outline-focus sm:max-w-xl">
+            <IconSearch className="shrink-0 text-muted" />
             <span className="sr-only">{t.search.label}</span>
             <input
               type="search"
@@ -104,7 +104,7 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
                 sync({ q: e.target.value });
               }}
               placeholder={t.search.placeholder}
-              className="w-full bg-transparent pt-1 outline-none"
+              className="min-h-12 w-full bg-transparent pt-1 outline-none"
             />
           </label>
           <label className="flex">
@@ -126,11 +126,11 @@ export function BookBrowser({ books, collections, locale }: { books: Book[]; col
         </div>
       </div>
 
-      <p className="mt-7 text-muted" aria-live="polite">{t.books.count(results.length)}</p>
+      <p className="mt-7 text-sm text-muted" aria-live="polite">{t.books.count(results.length)}</p>
       {results.length === 0 ? (
-        <p className="py-20 text-xl">{t.books.empty}</p>
+        <p className="border-y border-rule py-16 text-xl">{t.books.empty}</p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10">
+        <div className="mt-6 grid grid-cols-2 gap-x-[var(--gap-columns)] gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
           {results.map((b, i) => (
             <BookCard key={b.id} book={b} locale={locale} priority={i < 4} />
           ))}

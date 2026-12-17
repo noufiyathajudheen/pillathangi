@@ -103,7 +103,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
             </Field>
             <Field label="Collection">
               <select value={book.collection_id ?? ""} onChange={(e) => set("collection_id", e.target.value || null)} className="field">
-                <option value="">— None —</option>
+                <option value="">None</option>
                 {collections.map((c) => (
                   <option key={c.id} value={c.id}>{c.name_en}</option>
                 ))}
@@ -138,7 +138,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                   {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
                 </select>
               </Field>
-              <button type="button" onClick={() => setList<Contributor>("contributors", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-danger link-underline">
+              <button type="button" onClick={() => setList<Contributor>("contributors", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-error link-underline">
                 Remove
               </button>
             </div>
@@ -175,10 +175,10 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
                 <input type="number" min={1} value={e.pages ?? ""} onChange={(ev) => setList<Edition>("editions", (l) => l.map((x, j) => (j === i ? { ...x, pages: ev.target.value ? Number(ev.target.value) : null } : x)))} className="field" />
               </Field>
               <label className="mb-3 flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={e.in_stock} onChange={(ev) => setList<Edition>("editions", (l) => l.map((x, j) => (j === i ? { ...x, in_stock: ev.target.checked } : x)))} className="accent-forest" />
+                <input type="checkbox" checked={e.in_stock} onChange={(ev) => setList<Edition>("editions", (l) => l.map((x, j) => (j === i ? { ...x, in_stock: ev.target.checked } : x)))} className="accent-accent" />
                 In stock
               </label>
-              <button type="button" onClick={() => setList<Edition>("editions", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-danger link-underline">
+              <button type="button" onClick={() => setList<Edition>("editions", (l) => l.filter((_, j) => j !== i))} className="mb-3 text-xs text-error link-underline">
                 Remove
               </button>
             </div>
@@ -218,7 +218,7 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
       <div className="space-y-6">
         <Card title="Publish">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={book.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-forest" />
+            <input type="checkbox" checked={book.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-accent" />
             Show on the website
           </label>
           <Field label="Status">
@@ -234,13 +234,13 @@ export function BookForm({ initial, collections }: { initial: BookInput; collect
           <button type="submit" disabled={pending} className="btn btn-primary w-full">
             {pending ? "Saving…" : "Save"}
           </button>
-          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-danger"}`}>{message.text}</p>}
+          {message && <p className={`text-sm ${message.ok ? "text-accent" : "text-error"}`}>{message.text}</p>}
           {book.id && (
-            <div className="flex justify-between border-t border-line pt-4 text-sm">
+            <div className="flex justify-between border-t border-rule pt-4 text-sm">
               <Link href={`/ml/books/${initial.slug}`} target="_blank" className="link-underline">View on site <IconOut className="inline" /></Link>
               <button
                 type="button"
-                className="text-danger link-underline"
+                className="text-error link-underline"
                 onClick={() => {
                   if (window.confirm("Delete this book permanently? Its reviews are deleted too. This cannot be undone.")) {
                     start(async () => {

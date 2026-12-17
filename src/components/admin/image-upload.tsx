@@ -70,7 +70,7 @@ export function ImageUpload({
           setDrag(false);
           handle(e.dataTransfer.files[0]);
         }}
-        className={`relative ${aspect} w-full overflow-hidden border border-dashed ${drag ? "border-forest bg-forest/5" : "border-line bg-white"}`}
+        className={`relative ${aspect} w-full overflow-hidden border border-dashed ${drag ? "border-ink bg-accent-tint" : "border-rule bg-paper"}`}
       >
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -80,19 +80,19 @@ export function ImageUpload({
             {busy ? "Uploading…" : "Drop an image here or click to choose"}
           </button>
         )}
-        {busy && url && <div className="absolute inset-0 grid place-items-center bg-white/70 text-xs">Uploading…</div>}
+        {busy && url && <div className="absolute inset-0 grid place-items-center bg-paper/70 text-xs">Uploading…</div>}
       </div>
       <div className="mt-2 flex gap-4 text-sm">
         <button type="button" onClick={() => input.current?.click()} className="link-underline">
           {url ? "Replace" : "Choose image"}
         </button>
         {url && (
-          <button type="button" onClick={() => onChange(null)} className="text-danger link-underline">
+          <button type="button" onClick={() => onChange(null)} className="text-error link-underline">
             Remove
           </button>
         )}
       </div>
-      {error && <p className="mt-1 text-xs text-danger">{error}</p>}
+      {error && <p className="mt-1 text-xs text-error">{error}</p>}
       <input ref={input} type="file" accept="image/*" className="hidden" onChange={(e) => handle(e.target.files?.[0])} />
     </div>
   );

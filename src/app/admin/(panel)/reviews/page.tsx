@@ -42,12 +42,12 @@ export default async function AdminReviews({ searchParams }: PageProps<"/admin/r
   return (
     <>
       <PageTitle>Reviews</PageTitle>
-      <div className="mb-6 flex gap-8 border-b border-line">
+      <div className="mb-6 flex gap-8 border-b border-rule">
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={`/admin/reviews?status=${t.id}`}
-            className={`-mb-px flex min-h-11 items-center border-b-[3px] pt-1 ${status === t.id ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
+            className={`-mb-px flex min-h-11 items-center border-b-[3px] pt-1 ${status === t.id ? "border-ink text-accent" : "border-transparent text-muted hover:text-ink"}`}
           >
             {t.label}
           </Link>
@@ -58,12 +58,12 @@ export default async function AdminReviews({ searchParams }: PageProps<"/admin/r
       ) : (
         <ul className="space-y-3">
           {rows.map((r) => (
-            <li key={r.id} className="border border-line bg-white p-5">
+            <li key={r.id} className="border border-rule bg-paper p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p>
                   <span className="font-bold">{r.name}</span>
                   {(r.role || r.town) && <span className="text-muted">, {[r.role, r.town].filter(Boolean).join(", ")}</span>}
-                  <span className="ml-3 inline-flex gap-0.5 text-gold-text" aria-label={`${r.rating} / 5`}>
+                  <span className="ml-3 inline-flex gap-0.5 text-accent" aria-label={`${r.rating} / 5`}>
                     {[1, 2, 3, 4, 5].map((n) => <IconStar key={n} filled={n <= r.rating} />)}
                   </span>
                 </p>
@@ -88,7 +88,7 @@ export default async function AdminReviews({ searchParams }: PageProps<"/admin/r
                   </form>
                 )}
                 <form action={deleteReview.bind(null, r.id)}>
-                  <ConfirmButton message="Delete this review permanently? This cannot be undone." className="min-h-9 px-2 text-sm text-danger link-underline">
+                  <ConfirmButton message="Delete this review permanently? This cannot be undone." className="min-h-9 px-2 text-sm text-error link-underline">
                     Delete
                   </ConfirmButton>
                 </form>

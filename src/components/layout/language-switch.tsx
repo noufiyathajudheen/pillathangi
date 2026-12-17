@@ -12,7 +12,7 @@ export function LanguageSwitch({ locale }: { locale: Locale }) {
       href={pathname.replace(/^\/(ml|en)(?=\/|$)/, `/${other}`)}
       lang={other}
       hrefLang={other}
-      className="inline-flex min-h-11 items-center pt-1 whitespace-nowrap link-underline"
+      className="inline-flex min-h-11 items-center pt-1 text-[0.9375rem] whitespace-nowrap link-underline"
     >
       {other === "ml" ? "മലയാളം" : "English"}
     </Link>

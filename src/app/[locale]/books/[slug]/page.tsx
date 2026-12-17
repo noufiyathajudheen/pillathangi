@@ -100,28 +100,28 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
       />
       <div className="container-page pt-6 pb-24">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-sm">
-          <Link href={`/${locale}/books`} className="inline-flex min-h-11 items-center pt-1 decoration-gold underline-offset-[5px] hover:underline">{t.book.breadcrumbBooks}</Link>
+          <Link href={`/${locale}/books`} className="inline-flex min-h-11 items-center pt-1 decoration-accent underline-offset-[5px] hover:underline">{t.book.breadcrumbBooks}</Link>
           {book.collection && (
             <>
-              <span className="mx-2.5 pt-1 text-gold-text" aria-hidden>/</span>
-              <Link href={`/${locale}/collections/${book.collection.slug}`} className="inline-flex min-h-11 items-center pt-1 decoration-gold underline-offset-[5px] hover:underline">
+              <span className="mx-2.5 pt-1 text-accent" aria-hidden>/</span>
+              <Link href={`/${locale}/collections/${book.collection.slug}`} className="inline-flex min-h-11 items-center pt-1 decoration-accent underline-offset-[5px] hover:underline">
                 {pick(locale, book.collection.name_ml, book.collection.name_en)}
               </Link>
             </>
           )}
-          <span className="mx-2.5 pt-1 text-gold-text" aria-hidden>/</span>
+          <span className="mx-2.5 pt-1 text-accent" aria-hidden>/</span>
           <span className="pt-1 text-muted">{primaryTitle(locale, book)}</span>
         </nav>
 
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-20">
-          <div className="showroom flex flex-col items-center px-10 py-10 sm:py-14 lg:sticky lg:top-32 lg:self-start lg:px-14 lg:py-20">
-            <div className="group w-full max-w-52 sm:max-w-64 lg:max-w-72">
-              <BookCover book={book} priority sizes="320px" />
+          <div className="flex flex-col items-center border-y border-rule-2 bg-paper-2 px-10 py-10 sm:py-14 lg:sticky lg:top-28 lg:self-start lg:px-14 lg:py-16">
+            <div className="w-full max-w-52 sm:max-w-64 lg:max-w-72">
+              <BookCover book={book} priority sizes="320px" lift={false} />
             </div>
             {gallery.length > 0 && (
               <div className="mt-6 flex justify-center gap-3">
                 {gallery.map((g) => (
-                  <a key={g.id} href={g.url!} target="_blank" rel="noopener" className="relative block size-16 overflow-hidden border border-gold-light/50 bg-white">
+                  <a key={g.id} href={g.url!} target="_blank" rel="noopener" className="relative block size-16 overflow-hidden border border-rule bg-paper">
                     <Image src={g.url!} alt={g.alt ?? ""} fill sizes="64px" className="object-cover" />
                   </a>
                 ))}
@@ -130,10 +130,10 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
           </div>
 
           <div>
-            <h1 lang={locale === "en" && book.title_en ? "en" : "ml"} className="font-display text-[clamp(2.125rem,4vw,3.375rem)] leading-[1.3] font-light">
+            <h1 lang={locale === "en" && book.title_en ? "en" : "ml"} className="text-[clamp(2.125rem,2.4vw+1.25rem,3.5rem)] leading-[1.15]">
               {primaryTitle(locale, book)}
             </h1>
-            {second && <p className="mt-2 text-2xl text-muted">{second}</p>}
+            {second && <p className="mt-2 text-2xl text-muted italic">{second}</p>}
             {subtitle && <p className="mt-2 text-xl">{subtitle}</p>}
             <dl className="mt-6 space-y-1 text-lg">
               {book.contributors.map((c, i) => (
@@ -144,7 +144,7 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
               ))}
             </dl>
 
-            <div className="mt-9">
+            <div className="mt-9 border-t-2 border-ink pt-7">
               <BuyBox
                 locale={locale}
                 book={book}
@@ -154,16 +154,16 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
             </div>
 
             {specs.length > 0 && (
-              <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-5">
+              <dl className="mt-10 grid grid-cols-2 border-t border-rule sm:grid-cols-4">
                 {specs.map((s) => (
-                  <div key={s.label}>
+                  <div key={s.label} className="border-b border-rule py-3 pr-4">
                     <dt className="text-sm text-muted">{s.label}</dt>
-                    <dd className="text-xl tabular-nums">{s.value}</dd>
+                    <dd className="agate mt-1 text-lg">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             )}
-            <p className="mt-6 text-muted">{t.book.postage(settings.free_postage_over)}</p>
+            <p className="mt-5 text-sm text-muted">{t.book.postage(settings.free_postage_over)}</p>
 
             <div className="mt-14">
               <BookTabs
@@ -184,7 +184,7 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
                     label: t.book.contents,
                     content:
                       book.contents.length > 0 ? (
-                        <ol className="max-w-prose list-decimal space-y-2 pl-7 text-lg marker:text-gold-text">
+                        <ol className="max-w-prose list-decimal space-y-2 pl-7 text-lg marker:text-muted marker:font-[family-name:var(--font-outlier)]">
                           {book.contents.map((c, i) => (
                             <li key={i}>{pick(locale, c.title_ml, c.title_en)}</li>
                           ))}

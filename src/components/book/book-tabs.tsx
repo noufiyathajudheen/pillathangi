@@ -18,7 +18,7 @@ export function BookTabs({ tabs }: { tabs: { id: string; label: string; content:
 
   return (
     <div>
-      <div ref={list} role="tablist" className="flex gap-9 border-b border-line" onKeyDown={onKey}>
+      <div ref={list} role="tablist" className="flex gap-8 border-b border-rule" onKeyDown={onKey}>
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -29,7 +29,7 @@ export function BookTabs({ tabs }: { tabs: { id: string; label: string; content:
             aria-selected={active === tab.id}
             aria-controls={`panel-${tab.id}`}
             onClick={() => setActive(tab.id)}
-            className={`-mb-px min-h-12 border-b-[3px] pt-1 text-lg transition-colors ${active === tab.id ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
+            className="tab text-lg"
           >
             {tab.label}
           </button>

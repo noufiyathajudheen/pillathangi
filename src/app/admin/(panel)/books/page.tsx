@@ -19,9 +19,9 @@ export default async function AdminBooks() {
   return (
     <>
       <PageTitle actions={<Link href="/admin/books/new" className="btn btn-primary">Add a book</Link>}>Books</PageTitle>
-      <div className="overflow-x-auto border border-line bg-white">
+      <div className="overflow-x-auto border border-rule bg-paper">
         <table className="w-full">
-          <thead className="border-b border-line bg-panel text-left text-sm">
+          <thead className="border-b border-rule bg-paper-2 text-left text-sm">
             <tr>
               <th className="w-16 px-4 py-2" />
               <th className="px-4 pt-3 pb-2 font-normal">Title</th>
@@ -30,19 +30,19 @@ export default async function AdminBooks() {
               <th className="px-4 pt-3 pb-2 font-normal">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="divide-y divide-rule">
             {books.map((b) => {
               const prices = (b.editions ?? []).map((e) => e.price_inr);
               return (
-                <tr key={b.id} className="hover:bg-panel">
+                <tr key={b.id} className="hover:bg-paper-2">
                   <td className="px-4 py-2">
                     <div className="w-10"><BookCover book={{ ...b, contributors: b.contributors ?? [] }} sizes="40px" lift={false} /></div>
                   </td>
                   <td className="px-4 py-2">
-                    <Link href={`/admin/books/${b.id}`} className="text-lg decoration-gold underline-offset-4 hover:underline">{b.title_ml}</Link>
+                    <Link href={`/admin/books/${b.id}`} className="text-lg decoration-accent underline-offset-4 hover:underline">{b.title_ml}</Link>
                     {b.title_en && <p className="text-sm text-muted">{b.title_en}</p>}
                   </td>
-                  <td className="px-4 py-2 text-muted">{b.collection?.name_en ?? "—"}</td>
+                  <td className="px-4 py-2 text-muted">{b.collection?.name_en ?? "None"}</td>
                   <td className="px-4 py-3 whitespace-nowrap tabular-nums">
                     {prices.length ? (prices.length > 1 ? `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}` : formatPrice(prices[0])) : <Badge tone="red">No price</Badge>}
                   </td>

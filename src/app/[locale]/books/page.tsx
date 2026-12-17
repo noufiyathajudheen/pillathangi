@@ -27,7 +27,7 @@ export default async function BooksPage({ params }: PageProps<"/[locale]/books">
       {/* The browser reads ?q= from the URL, so it renders after the static grid on first load. */}
       <Suspense
         fallback={
-          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10">
+          <div className="mt-16 grid grid-cols-2 gap-x-[var(--gap-columns)] gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
             {books.map((b) => (
               <BookCard key={b.id} book={b} locale={locale} />
             ))}

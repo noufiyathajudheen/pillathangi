@@ -17,9 +17,8 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
 
   if (state.status === "ok") {
     return (
-      <div className="border border-line bg-paper px-6 py-14 text-center text-ink" role="status">
-        <span className="foil-rule mx-auto mb-6" aria-hidden />
-        <p className="mx-auto max-w-md font-display text-xl leading-relaxed text-forest">{t.reviews.thanks}</p>
+      <div className="border-y border-rule-2 bg-paper-2 px-6 py-14 text-center text-ink" role="status">
+                <p className="mx-auto max-w-md font-display text-xl leading-relaxed text-accent">{t.reviews.thanks}</p>
       </div>
     );
   }
@@ -31,7 +30,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
     <form
       action={action}
       aria-busy={pending}
-      className="grid border border-line bg-white text-left text-ink lg:grid-cols-[20rem_minmax(0,1fr)]"
+      className="grid border-y border-rule-2 bg-paper text-left text-ink lg:grid-cols-[20rem_minmax(0,1fr)]"
       onFocusCapture={() => {
         if (startedAt.current && !startedAt.current.value) startedAt.current.value = String(Date.now());
       }}
@@ -43,15 +42,15 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       {/* The side panel: what this is, how it is handled, and the rating. */}
-      <div className="border-line bg-paper px-6 py-8 sm:px-10 sm:py-10 max-lg:border-b lg:border-r">
+      <div className="border-rule bg-paper px-6 py-8 sm:px-10 sm:py-10 max-lg:border-b lg:border-r">
         <h3 className="font-display text-[1.75rem] leading-snug">{t.reviews.write}</h3>
-        <span className="foil-rule my-5 w-12" aria-hidden />
+        <span className="rule-double my-5 w-12" aria-hidden />
         <p className="text-muted">{t.reviews.invite}</p>
         <p className="mt-3 text-sm text-muted">{t.reviews.moderated}</p>
 
         <fieldset className="mt-8">
           <legend className="mb-1 text-sm">{t.reviews.rating}</legend>
-          <div className="-ml-2 flex text-gold" role="radiogroup" aria-label={t.reviews.rating} onMouseLeave={() => setHover(0)}>
+          <div className="-ml-2 flex text-accent" role="radiogroup" aria-label={t.reviews.rating} onMouseLeave={() => setHover(0)}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -72,7 +71,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
               </button>
             ))}
           </div>
-          <p className="font-display text-gold-text" aria-hidden>{t.reviews.ratingWords[shown - 1]}</p>
+          <p className="text-accent" aria-hidden>{t.reviews.ratingWords[shown - 1]}</p>
         </fieldset>
       </div>
 
@@ -95,7 +94,7 @@ export function ReviewForm({ bookId, locale }: { bookId: string; locale: Locale 
         </label>
         <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
           {state.status === "error" && (
-            <p className="text-danger sm:mr-auto" role="alert">{state.message === "rate-limited" ? t.reviews.tooMany : t.reviews.error}</p>
+            <p className="text-error sm:mr-auto" role="alert">{state.message === "rate-limited" ? t.reviews.tooMany : t.reviews.error}</p>
           )}
           <button type="submit" disabled={pending} className="btn btn-primary shrink-0 px-10">
             {t.reviews.submit}

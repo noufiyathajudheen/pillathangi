@@ -18,7 +18,7 @@ export function AddFeatured({
   return (
     <button
       type="button"
-      className="btn btn-gold max-sm:w-full max-sm:px-4 sm:px-8"
+      className="btn btn-primary max-sm:w-full sm:px-8"
       onClick={() => {
         add({
           editionId: e.id,

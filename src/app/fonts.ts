@@ -1,21 +1,37 @@
-import { Manjari, Noto_Serif_Malayalam } from "next/font/google";
+import { Libre_Franklin, Noto_Serif_Malayalam, Spectral, Zilla_Slab } from "next/font/google";
 
 /**
- * Folio Edition type: a book serif for titles and headings, Manjari for running text and controls.
- * Both keep traditional Malayalam orthography and carry matching Latin.
+ * Newsprint type: a blunt Zilla Slab for heads, the Spectral book serif for reading,
+ * Libre Franklin only for prices and counts. Noto Serif Malayalam sets every Malayalam
+ * character in all three roles (the Latin faces carry no Malayalam, so the browser falls through to it).
  */
-export const manjari = Manjari({
-  subsets: ["latin", "latin-ext", "malayalam"],
-  weight: ["400", "700"],
-  variable: "--font-manjari",
+export const zilla = Zilla_Slab({
+  subsets: ["latin", "latin-ext"],
+  weight: ["700"],
+  variable: "--font-zilla",
   display: "swap",
 });
 
-export const serif = Noto_Serif_Malayalam({
-  subsets: ["latin", "latin-ext", "malayalam"],
-  weight: ["300", "400", "500"],
-  variable: "--font-serif-ml",
+export const spectral = Spectral({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-spectral",
   display: "swap",
 });
 
-export const fontVariables = `${manjari.variable} ${serif.variable}`;
+export const franklin = Libre_Franklin({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-franklin",
+  display: "swap",
+});
+
+export const malayalam = Noto_Serif_Malayalam({
+  subsets: ["malayalam", "latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-ml",
+  display: "swap",
+});
+
+export const fontVariables = `${zilla.variable} ${spectral.variable} ${franklin.variable} ${malayalam.variable}`;

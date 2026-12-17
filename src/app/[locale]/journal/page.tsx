@@ -29,9 +29,9 @@ export default async function JournalPage({ params }: PageProps<"/[locale]/journ
     <PageHead title={t.journal.title} intro={t.journal.intro} />
     <div className="container-page pt-14">
       {posts === null ? (
-        <p className="max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.journal.unavailable}</p>
+        <p className="max-w-prose bg-paper-2 px-6 pt-6 pb-5 text-lg">{t.journal.unavailable}</p>
       ) : items.length === 0 ? (
-        <p className="max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.journal.empty}</p>
+        <p className="max-w-prose bg-paper-2 px-6 pt-6 pb-5 text-lg">{t.journal.empty}</p>
       ) : (
         <div className="grid gap-x-20 gap-y-20 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0">

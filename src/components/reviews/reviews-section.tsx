@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/types";
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="inline-flex gap-0.5 text-gold" aria-label={`${value} / 5`}>
+    <span className="inline-flex gap-0.5 text-accent" aria-label={`${value} / 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <IconStar key={n} width={18} height={18} filled={n <= Math.round(value)} />
       ))}
@@ -30,24 +30,22 @@ export async function ReviewsSection({ bookId, locale }: { bookId: string; local
   }));
 
   return (
-    <section className="border-t border-line" aria-labelledby="reviews-title">
-      <div className="container-page py-20 lg:py-28">
-        <div className="flex flex-col items-center text-center">
+    <section className="container-page pt-[var(--section-gap-s)]" aria-labelledby="reviews-title">
+      <div>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-rule pb-6">
           <h2 id="reviews-title" className="section-title">{t.reviews.title}</h2>
-          <span className="foil-rule mt-5" aria-hidden />
           {summary.review_count > 0 && (
-            <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-muted">
-              <span className="font-display text-3xl leading-none text-ink tabular-nums">{summary.average.toFixed(1)}</span>
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
+              <span className="agate text-3xl leading-none text-ink">{summary.average.toFixed(1)}</span>
               <Stars value={summary.average} />
-              <span aria-hidden>·</span>
               <span>{t.reviews.count(summary.review_count)}</span>
             </p>
           )}
         </div>
 
-        <div className="mt-14">
+        <div className="mt-12">
           {items.length === 0 ? (
-            <p className="mx-auto max-w-md text-center font-display text-xl leading-relaxed font-light text-muted">{t.reviews.none}</p>
+            <p className="max-w-md text-xl leading-relaxed text-muted">{t.reviews.none}</p>
           ) : (
             <ReviewCarousel
               reviews={items}
@@ -56,10 +54,10 @@ export async function ReviewsSection({ bookId, locale }: { bookId: string; local
           )}
         </div>
 
-        <details className="mx-auto mt-14 max-w-5xl">
-          <summary className="btn btn-outline mx-auto flex w-fit gap-3 px-8">
+        <details className="mt-12">
+          <summary className="btn btn-outline flex w-fit gap-3 px-8">
             {t.reviews.write}
-            <IconChevron className="size-5 text-gold-text" />
+            <IconChevron className="size-5" />
           </summary>
           <div className="mt-8">
             <ReviewForm bookId={bookId} locale={locale} />

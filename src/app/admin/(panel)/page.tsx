@@ -33,11 +33,11 @@ export default async function Dashboard() {
       >
         Dashboard
       </PageTitle>
-      <div className="grid bg-white sm:grid-cols-3">
+      <div className="grid bg-paper sm:grid-cols-3">
         {stats.map((s) => (
-          <Link key={s.label} href={s.href} className="flex min-h-16 items-baseline justify-between gap-4 border border-line px-5 pt-5 pb-4 transition-shadow hover:shadow-[inset_0_-3px_0_var(--color-gold)] sm:-ml-px sm:first:ml-0">
+          <Link key={s.label} href={s.href} className="flex min-h-16 items-baseline justify-between gap-4 border border-rule px-5 pt-5 pb-4 transition-colors hover:bg-paper-2 sm:-ml-px sm:first:ml-0">
             <p>{s.label}</p>
-            <p className="text-2xl tabular-nums">{s.value}</p>
+            <p className="agate text-2xl">{s.value}</p>
           </Link>
         ))}
       </div>
@@ -45,10 +45,10 @@ export default async function Dashboard() {
       {(upcoming.data ?? []).length === 0 ? (
         <p className="text-muted">None scheduled.</p>
       ) : (
-        <ul className="divide-y divide-line border border-line bg-white">
+        <ul className="divide-y divide-rule border border-rule bg-paper">
           {upcoming.data!.map((e) => (
             <li key={e.id}>
-              <Link href={`/admin/events/${e.id}`} className="flex justify-between gap-4 px-5 pt-4 pb-3 hover:bg-panel">
+              <Link href={`/admin/events/${e.id}`} className="flex justify-between gap-4 px-5 pt-4 pb-3 hover:bg-paper-2">
                 <span>{e.title_en || e.title_ml}</span>
                 <span className="text-muted">{formatDate(e.starts_at, "en")}</span>
               </Link>

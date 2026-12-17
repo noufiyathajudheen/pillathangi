@@ -21,8 +21,8 @@ export default async function CollectionsPage({ params }: PageProps<"/[locale]/c
   return (
     <>
     <PageHead title={t.collections.title} intro={t.collections.intro} />
-    <div className="container-page pt-6">
-      <ul className="md:[&_.kara-row>div]:py-14">
+    <div className="container-page">
+      <ul>
         {collections.map((c) => (
           <li key={c.id}>
             <CollectionRow collection={c} books={books.filter((b) => b.collection?.slug === c.slug)} locale={locale} as="h2" />

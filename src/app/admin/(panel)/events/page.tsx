@@ -19,10 +19,10 @@ export default async function AdminEvents() {
       {events.length === 0 ? (
         <p className="text-muted">No events yet.</p>
       ) : (
-        <ul className="divide-y divide-line border border-line bg-white">
+        <ul className="divide-y divide-rule border border-rule bg-paper">
           {events.map((e) => (
             <li key={e.id}>
-              <Link href={`/admin/events/${e.id}`} className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4 pb-3 hover:bg-panel">
+              <Link href={`/admin/events/${e.id}`} className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4 pb-3 hover:bg-paper-2">
                 <span>
                   {e.title_en || e.title_ml}
                   <span className="ml-3 text-sm text-muted">{formatDate(e.starts_at, "en")}</span>

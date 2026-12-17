@@ -57,7 +57,7 @@ function CollectionCard({ initial, count }: { initial: Draft; count: number }) {
           {c.id && (
             <button
               type="button"
-              className="text-sm text-danger link-underline"
+              className="text-sm text-error link-underline"
               onClick={() => {
                 if (window.confirm(`Delete "${c.name_en}"? Its ${count} books stay on the site without a collection.`)) {
                   start(async () => {
@@ -70,7 +70,7 @@ function CollectionCard({ initial, count }: { initial: Draft; count: number }) {
               Delete
             </button>
           )}
-          {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-danger"}`}>{msg.text}</p>}
+          {msg && <p className={`text-sm ${msg.ok ? "text-accent" : "text-error"}`}>{msg.text}</p>}
         </div>
       </form>
     </Card>

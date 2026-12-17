@@ -46,7 +46,7 @@ export function SettingsForm({ initial, books }: { initial: S; books: { slug: st
       <Card title="Home page">
         <Field label="Book of the month">
           <select value={s.featured_book_slug} onChange={(e) => set("featured_book_slug", e.target.value)} className="field">
-            <option value="">— First available book —</option>
+            <option value="">First available book</option>
             {books.map((b) => (
               <option key={b.slug} value={b.slug}>{b.title_en ? `${b.title_en} (${b.title_ml})` : b.title_ml}</option>
             ))}
@@ -82,7 +82,7 @@ export function SettingsForm({ initial, books }: { initial: S; books: { slug: st
       </Card>
       <div className="flex items-center gap-4">
         <button type="submit" disabled={pending} className="btn btn-primary">{pending ? "Saving…" : "Save settings"}</button>
-        {msg && <p className={`text-sm ${msg.ok ? "text-forest" : "text-danger"}`}>{msg.text}</p>}
+        {msg && <p className={`text-sm ${msg.ok ? "text-accent" : "text-error"}`}>{msg.text}</p>}
       </div>
     </form>
   );

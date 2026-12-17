@@ -38,8 +38,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const prices = Object.fromEntries(books.flatMap((b) => b.editions.map((e) => [e.id, e.price_inr])));
 
   return (
-    <html lang={locale} className={fontVariables} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col antialiased">
+    <html lang={locale} className={`${fontVariables} overflow-x-clip`} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col overflow-x-clip antialiased">
         <SiteHeader locale={locale} settings={settings} />
         <main className="flex-1">{children}</main>
         <SiteFooter locale={locale} settings={settings} />

@@ -64,9 +64,9 @@ export function CartDrawer({
   };
 
   return (
-    <div className={`fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} inert={!open}>
+    <div className={`fixed inset-0 z-[400] overflow-hidden ${open ? "" : "pointer-events-none"}`} inert={!open}>
       <div
-        className={`absolute inset-0 bg-forest-deep/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={() => setOpen(false)}
       />
       <div
@@ -75,43 +75,43 @@ export function CartDrawer({
         aria-modal="true"
         aria-label={t.cart.title}
         tabIndex={-1}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white outline-none transition-[translate] duration-500 ease-weave motion-reduce:transition-none ${open ? "translate-x-0 shadow-xl" : "translate-x-full"}`}
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-paper outline-none border-l border-rule-2 transition-[translate] duration-[420ms] ease-out motion-reduce:transition-none ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="text-3xl">{t.cart.title}</h2>
-          <button type="button" onClick={() => setOpen(false)} aria-label={t.cart.close} className="-mr-2 grid size-11 place-items-center hover:text-forest">
+          <h2 className="text-[2rem]">{t.cart.title}</h2>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t.cart.close} className="-mr-2 grid size-11 place-items-center transition-colors hover:text-accent">
             <IconClose />
           </button>
         </div>
 
-        <span className="kasavu shrink-0" aria-hidden />
+        <span className="rule-double mx-6 shrink-0" aria-hidden />
         <div className="flex-1 overflow-y-auto px-6">
-          {repriced && <p className="mt-4 bg-gold/20 px-4 pt-3 pb-2">{t.cart.priceChanged}</p>}
+          {repriced && <p className="mt-4 bg-accent-tint px-4 pt-3 pb-2">{t.cart.priceChanged}</p>}
           {items.length === 0 ? (
             <div className="py-10">
               <p className="text-xl">{t.cart.empty}</p>
               <Link href={`/${locale}/books`} onClick={() => setOpen(false)} className="btn btn-outline mt-6">{t.home.browse}</Link>
             </div>
           ) : (
-            <ul className="divide-y divide-line">
+            <ul className="divide-y divide-rule">
               {items.map((i) => (
                 <li key={i.editionId} className="flex gap-4 py-5">
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/${locale}/books/${i.bookSlug}`}
                       onClick={() => setOpen(false)}
-                      className="text-xl leading-snug decoration-gold underline-offset-4 hover:underline"
+                      className="font-display text-xl leading-snug font-bold decoration-accent underline-offset-[0.18em] hover:underline"
                     >
                       {pick(locale, i.title_ml, i.title_en)}
                     </Link>
                     {(i.label_ml || i.label_en) && <p className="text-sm text-muted">{pick(locale, i.label_ml, i.label_en)}</p>}
                     <div className="mt-3 flex items-center gap-5">
-                      <div className="flex items-center border border-[#788b83]">
-                        <button type="button" className="grid size-11 place-items-center hover:bg-panel" aria-label={t.book.less} onClick={() => setQty(i.editionId, i.qty - 1)}>
+                      <div className="flex items-center border border-field">
+                        <button type="button" className="grid size-11 place-items-center hover:bg-paper-2" aria-label={t.book.less} onClick={() => setQty(i.editionId, i.qty - 1)}>
                           <IconMinus />
                         </button>
-                        <span className="w-7 pt-1 text-center tabular-nums" aria-live="polite">{i.qty}</span>
-                        <button type="button" className="grid size-11 place-items-center hover:bg-panel" aria-label={t.book.more} onClick={() => setQty(i.editionId, i.qty + 1)}>
+                        <span className="agate w-7 pt-0.5 text-center" aria-live="polite">{i.qty}</span>
+                        <button type="button" className="grid size-11 place-items-center hover:bg-paper-2" aria-label={t.book.more} onClick={() => setQty(i.editionId, i.qty + 1)}>
                           <IconPlus />
                         </button>
                       </div>
@@ -120,7 +120,7 @@ export function CartDrawer({
                       </button>
                     </div>
                   </div>
-                  <p className="text-lg tabular-nums">{formatPrice(i.price * i.qty)}</p>
+                  <p className="agate text-lg">{formatPrice(i.price * i.qty)}</p>
                 </li>
               ))}
             </ul>
@@ -128,10 +128,10 @@ export function CartDrawer({
         </div>
 
         {items.length > 0 && (
-          <div className="bg-panel px-6 pt-5 pb-6">
+          <div className="border-t border-rule-2 bg-paper-2 px-6 pt-5 pb-6">
             <div className="flex items-center justify-between">
               <span className="text-lg">{t.cart.total}</span>
-              <span className="text-3xl tabular-nums">{formatPrice(total)}</span>
+              <span className="agate text-[2rem]">{formatPrice(total)}</span>
             </div>
             {freePostageOver ? <p className="text-sm text-muted">{t.cart.freePostage(freePostageOver)}</p> : null}
             <a

@@ -73,7 +73,7 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
     <div className="container-page pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <nav aria-label="Breadcrumb" className="mb-8">
-        <Link href={`/${locale}/journal`} className="inline-flex min-h-11 items-center gap-2.5 decoration-gold underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.journal.back}</span></Link>
+        <Link href={`/${locale}/journal`} className="inline-flex min-h-11 items-center gap-2.5 decoration-accent underline-offset-[0.2em] hover:underline"><IconBack /><span className="pt-1">{t.journal.back}</span></Link>
       </nav>
 
       <div className="grid gap-x-20 gap-y-20 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -82,11 +82,11 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
             {post.labels.length > 0 && (
               <p className="mb-3 flex flex-wrap gap-2 text-xs">
                 {post.labels.map((l) => (
-                  <span key={l} className="bg-panel px-2.5 pt-1 text-sm text-forest">{l}</span>
+                  <span key={l} className="border border-rule px-2.5 pt-1 text-sm text-accent">{l}</span>
                 ))}
               </p>
             )}
-            <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.3] font-light">{post.title}</h1>
+            <h1 className="text-[clamp(2rem,2.4vw+1.25rem,3.5rem)] leading-[1.15]">{post.title}</h1>
             <p className="mt-4 text-muted">
               <time dateTime={post.published}>{formatDate(post.published, locale, { weekday: "long" })}</time>
               {" · "}
@@ -104,17 +104,17 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
             {(adjacent.newer || adjacent.older) && (
               <nav aria-label={ml ? "മറ്റു ലേഖനങ്ങൾ" : "More posts"} className="grid gap-4 sm:grid-cols-2">
                 {adjacent.older ? (
-                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group bg-panel p-6 pb-5 transition-shadow duration-300 hover:shadow-[inset_0_-4px_0_var(--color-gold)]">
+                  <Link href={`/${locale}/journal/${adjacent.older.slug}`} className="group border-y border-rule-2 p-6 pb-5 transition-colors hover:bg-paper-2">
                     <span className="flex items-center gap-2 text-sm"><IconBack />{ml ? "മുമ്പത്തെ ലേഖനം" : "Older post"}</span>
-                    <span className="mt-2 block text-xl leading-snug">{adjacent.older.title}</span>
+                    <span className="mt-2 block font-display text-xl leading-snug font-bold">{adjacent.older.title}</span>
                   </Link>
                 ) : (
                   <span />
                 )}
                 {adjacent.newer && (
-                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group bg-panel p-6 pb-5 text-right transition-shadow duration-300 hover:shadow-[inset_0_-4px_0_var(--color-gold)]">
+                  <Link href={`/${locale}/journal/${adjacent.newer.slug}`} className="group border-y border-rule-2 p-6 pb-5 text-right transition-colors hover:bg-paper-2">
                     <span className="flex items-center justify-end gap-2 text-sm">{ml ? "അടുത്ത ലേഖനം" : "Newer post"}<IconArrow /></span>
-                    <span className="mt-2 block text-xl leading-snug">{adjacent.newer.title}</span>
+                    <span className="mt-2 block font-display text-xl leading-snug font-bold">{adjacent.newer.title}</span>
                   </Link>
                 )}
               </nav>

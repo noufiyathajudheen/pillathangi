@@ -29,24 +29,24 @@ async function Guard({ children }: { children: ReactNode }) {
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="md:grid md:min-h-dvh md:grid-cols-[232px_1fr]">
-      <aside className="on-cloth bg-forest-deep text-white md:sticky md:top-0 md:h-dvh">
-        <div className="flex items-center gap-3 bg-white px-5 py-4 text-ink">
+      <aside className="border-rule-2 bg-paper-2 max-md:border-b md:sticky md:top-0 md:h-dvh md:border-r">
+        <div className="flex items-center gap-3 px-5 py-4 text-ink">
           <Image src="/brand/mark.png" alt="" width={34} height={34} />
-          <span className="pt-1 text-xl font-bold">Pillathaangi</span>
+          <span className="pt-1 font-display text-xl font-bold">Pillathaangi</span>
         </div>
-        <span className="block bg-white" aria-hidden><span className="kasavu" /></span>
+        <span className="mx-5 block rule-double" aria-hidden />
         <nav className="flex gap-1 overflow-x-auto p-3 md:flex-col md:pt-5" aria-label="Admin">
           {NAV.map((n) => (
             <Suspense key={n.href} fallback={<span className="flex min-h-11 items-center px-4 pt-1 whitespace-nowrap">{n.label}</span>}>
               <AdminNavLink {...n} />
             </Suspense>
           ))}
-          <a href="/ml" target="_blank" className="flex min-h-11 items-center gap-2 px-4 pt-1 whitespace-nowrap text-white hover:bg-forest md:mt-5">
+          <a href="/ml" target="_blank" className="flex min-h-10 items-center gap-2 border-l-2 border-transparent px-4 pt-1 whitespace-nowrap text-accent hover:bg-paper-3 md:mt-5">
             View site <IconOut />
           </a>
         </nav>
       </aside>
-      <div className="min-w-0 px-5 py-6 lg:px-12">
+      <div className="min-w-0 px-5 py-6 lg:px-12 lg:py-8">
         <Suspense fallback={<p className="text-muted">Loading…</p>}>
           <Guard>{children}</Guard>
         </Suspense>

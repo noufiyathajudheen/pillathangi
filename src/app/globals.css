@@ -1,79 +1,48 @@
+/* Hallmark · shape: Catalogue (draw f52a55, Workbench swapped: no software screens to show) · genre: editorial · theme: Newsprint (deal 3/3, seed online-bookshop-malayalam-publisher-b5a3·f7de2f0e·2026-12-17·r0, brick swapped for the brand green) · redesign: full
+ * hero: Counter (/), Banner (inner pages) · nav: banner over a sticky search bar · footer: colophon block · imagery: the product (typeset house covers; real cover photos replace them) · signature: the book of the month as a printed listing, its title-page cover beside its particulars and the price set large
+ * axes: light/slab-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a catalogue grid fits any bookshop; the covers are set as title pages in each collection's binding colour, so the shelf could only be this press's */
+/* Hallmark · waive 44c · inner pages open on a Banner head over a double rule · books, journal and collections lead with their own list straight under the title, so the shelf shows on the first screen */
+/* Hallmark · waive 77 · the Banner head band is title plus one line by design · on inner pages the catalogue, rows or article directly below carries the mass */
+/* Hallmark · waive 78 · journal sidebar heads at 22px are panel labels beside the posts · the page's own section heads stay at section size */
+/* Hallmark · waive 59 · an inner page's Banner head and the list under it are one section · the double rule parts the books, collections and journal from their titles by design */
+/* Hallmark · waive 49b · the book of the month link is the Malayalam title itself · at 320px the title wraps like any heading rather than being cut */
+
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 @plugin "@tailwindcss/typography";
 
 /*
- * Folio Edition: a fine-press house. Deep green showrooms with gold-foil hairlines,
- * quiet white reading rooms, books presented as cloth editions with a foil frame.
- * Each collection owns one cloth colour ("kara") across covers, rows and pages.
+ * Newsprint for a Malayalam press: pale paper, near-black ink, hairlines and double rules,
+ * square corners, and the press's own green as the one signal (links, focus, the primary control).
+ * Each collection keeps a binding colour, used only on its covers and its marker rule.
  */
-@theme {
-  --color-forest: #1f5f4f;
-  --color-forest-deep: #123f34;
-  --color-forest-night: #0d3029;
-  --color-forest-tint: #edf4f1;
-  --color-maroon: #7a2438;
-  --color-maroon-tint: #f8eef0;
-  --color-indigo: #22406f;
-  --color-indigo-tint: #eef2f8;
-  --color-gold: #b8892f;
-  --color-gold-light: #d3ac5c;
-  --color-gold-text: #7a5712;
-  --color-paper: #f5f8f6;
-  --color-panel: #edf4f1;
-  --color-ink: #1c2b28;
-  --color-muted: #52635d;
-  --color-mist: #c9dbd3;
-  --color-line: #d9e3de;
-  --color-danger: #a3262a;
-
-  --font-display: var(--font-serif-ml), var(--font-manjari), serif;
-  --font-sans: var(--font-manjari), sans-serif;
-
-  /* Manjari runs small; Malayalam needs the extra size. */
-  --text-xs: 0.875rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.9688rem;
-  --text-sm--line-height: 1.55;
-
-  --ease-weave: cubic-bezier(0.16, 1, 0.3, 1);
-}
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    /* The scrollbar stays the browser's own. */
-    accent-color: var(--color-forest);
+    accent-color: var(--color-accent);
   }
   body {
-    background: #fff;
-    color: var(--color-ink);
-    font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.6;
     overflow-wrap: break-word;
-    caret-color: var(--color-forest);
   }
-  :lang(ml) body {
+  /* Malayalam sets larger and looser than Latin at the same size. */
+  :lang(ml) {
+    --text-xs: 0.875rem;
+    --text-sm: 0.9375rem;
+  }
+  :lang(ml) body,
+  body:lang(ml) {
     line-height: 1.75;
   }
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
+  :lang(ml) :is(h1, h2, h3) {
+    line-height: 1.3;
+    letter-spacing: 0;
   }
-  ::selection {
-    background: var(--color-gold-light);
-    color: var(--color-ink);
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-forest);
-    outline-offset: 3px;
-  }
-  .on-cloth .on-paper :focus-visible {
-    outline-color: var(--color-forest);
-  }
-  .on-cloth :focus-visible {
-    outline-color: #fff;
+  :lang(ml) h3 {
+    line-height: 1.4;
   }
   summary {
     list-style: none;
@@ -82,7 +51,7 @@
     display: none;
   }
   summary > svg {
-    transition: rotate 250ms var(--ease-weave);
+    transition: rotate var(--dur-short) var(--ease-out);
   }
   details[open] > summary > svg {
     rotate: 180deg;
@@ -96,183 +65,166 @@
   select {
     cursor: pointer;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }
 
 @utility container-page {
   width: 100%;
-  max-width: 90rem;
+  max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  padding-inline: var(--gutter);
 }
 
-/* Gold is foil: a hairline, never a slab. */
-@utility zari {
-  background-color: var(--color-gold);
+/* The heaviest divider the paper owns: two 1px lines 2px apart. */
+@utility rule-double {
+  display: block;
+  box-sizing: content-box;
+  height: 2px;
+  border-block: 1px solid var(--color-rule-2);
 }
 
-/* A full-width foil hairline (kept under its old name for existing call sites). */
-@utility kasavu {
+@utility rule-hair {
   display: block;
   height: 1px;
-  background: color-mix(in srgb, var(--color-gold-light) 70%, transparent);
+  background: var(--color-rule);
 }
 
-/* A short centred foil rule under a heading. */
-@utility foil-rule {
-  display: block;
-  width: 4rem;
-  height: 1px;
-  background: var(--color-gold);
-}
-
-/* A fine border in the collection's own colour; it widens when its row is hovered. */
-@utility kara {
-  display: block;
-  border-top: 1px solid var(--thread, var(--color-gold));
-  padding-top: 3px;
-  &::after {
-    content: "";
-    display: block;
-    height: 2px;
-    background: var(--thread, var(--color-gold));
-    transform-origin: top;
-    transition: transform 350ms var(--ease-weave);
-  }
-}
-
-/* A green showroom field: white type, mist for secondary, foil for accents. */
-@utility showroom {
-  background: var(--color-forest-deep);
-  color: #fff;
-}
-
-/* A physical book lying on the page: a soft offset shadow, lifted on hover. */
-@utility book-shadow {
-  box-shadow:
-    0 22px 34px -18px rgb(9 32 27 / 0.55),
-    0 4px 10px -2px rgb(9 32 27 / 0.18);
-  transition:
-    transform 450ms var(--ease-weave),
-    box-shadow 450ms var(--ease-weave);
-}
-
-@utility weave-in {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: weave 800ms var(--ease-weave) both;
-  }
-}
-
-/* A page that ends in a green band meets the green footer directly, divided by a foil hairline. */
-main:has(> .showroom:last-child) + footer {
-  margin-top: 0;
-  border-top: 1px solid color-mix(in srgb, var(--color-gold-light) 35%, transparent);
-}
-
-@keyframes quote-in {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(6px);
-  }
-}
-
-@keyframes weave {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+/* Prices and counts: the listings face, tabular. */
+@utility agate {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility page-title {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(1.75rem, 8.6vw, 2.5rem);
-  @media (width >= 48rem) {
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-  }
-  line-height: 1.3;
+  font-weight: 700;
+  font-size: var(--text-display-s);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
+  max-width: 22ch;
 }
 
 @utility section-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
-  line-height: 1.4;
+  font-weight: 700;
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  max-width: 30ch;
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-title);
+  line-height: 1.25;
 }
 
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
+  gap: var(--space-xs);
   min-height: 3rem;
-  padding: 0.75rem 1.5rem 0.5625rem;
-  font-size: 1.0625rem;
+  padding: 0.625rem var(--space-lg) 0.5rem;
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
   line-height: 1.3;
   text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
   transition:
-    background-color 200ms,
-    color 200ms,
-    border-color 200ms,
-    box-shadow 250ms var(--ease-weave);
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
   & > svg {
     flex: none;
-    margin-top: -0.1875rem;
   }
-  &:disabled {
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
+    transform: none;
+  }
+  &[aria-busy="true"] {
+    cursor: progress;
   }
 }
 
+/* The one filled control: the press green. */
 @utility btn-primary {
-  background: var(--color-forest);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
   &:hover:not(:disabled) {
-    background: var(--color-forest-deep);
+    background: var(--color-accent-2);
   }
 }
 
-@utility btn-light {
-  background: #fff;
-  color: var(--color-forest-deep);
+/* Ink fill, for the rare second strong action on a band. */
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
   &:hover:not(:disabled) {
-    background: var(--color-forest-tint);
+    background: var(--color-ink-2);
   }
 }
 
-/* Foil on a green field: ink on gold-light (6.1:1). */
-@utility btn-gold {
-  background: var(--color-gold-light);
-  color: var(--color-forest-night);
-  &:hover:not(:disabled) {
-    background: #e0bd72;
-  }
-}
-
+/* The quiet partner: ruled top and bottom in ink, no fill. */
 @utility btn-outline {
-  border: 1px solid var(--color-forest);
-  color: var(--color-forest-deep);
-  background: #fff;
+  border-color: var(--color-ink) transparent;
+  border-width: 1px 0;
+  color: var(--color-ink);
+  background: transparent;
   &:hover:not(:disabled) {
-    background: var(--color-panel);
+    background: var(--color-paper-2);
+  }
+}
+
+/* A boxed quiet control, for toolbars and the admin. */
+@utility btn-box {
+  border-color: var(--color-field);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  &:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background: var(--color-paper-2);
   }
 }
 
 @utility btn-sm {
-  min-height: 2.25rem;
-  padding: 0.4375rem 0.875rem 0.25rem;
+  min-height: 2.5rem;
+  padding: 0.4375rem var(--space-md) 0.3125rem;
   font-size: 0.9375rem;
 }
 
+@utility link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Kept under its old name: every call site now underlines in the press green. */
 @utility link-underline {
   text-decoration: underline;
-  text-decoration-color: var(--color-gold);
+  text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  text-underline-offset: 0.2em;
   &:hover {
     text-decoration-thickness: 2px;
   }
@@ -280,33 +232,117 @@ main:has(> .showroom:last-child) + footer {
 
 @utility field {
   width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--color-field);
+  border-radius: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.625rem var(--space-sm) 0.5rem;
+  font-size: 1.0625rem;
+  transition: border-color var(--dur-short) var(--ease-out);
   &:is(select) {
     appearance: none;
     padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231f5f4f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23223b33' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
   }
-  min-height: 3rem;
-  border: 1px solid #788b83;
-  background-color: #fff;
-  padding: 0.6875rem 0.875rem 0.5rem;
-  font-size: 1.0625rem;
   &:hover {
-    border-color: var(--color-forest);
+    border-color: var(--color-ink);
   }
   &:focus {
-    border-color: var(--color-forest);
-    outline: 2px solid var(--color-forest);
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
     outline-offset: -1px;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-error);
   }
 }
 
-/* Journal post body (Blogger content). Reads like a printed article. */
+/* A tab or filter that underlines in ink when chosen. */
+@utility tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  flex-shrink: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding-top: 0.25rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  &:hover {
+    color: var(--color-ink);
+  }
+  &[aria-selected="true"],
+  &[aria-current="page"] {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-ink);
+  }
+}
+
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/*
+ * House cover: a title page on paper, bound in the collection's colour.
+ * The binding runs as a band at the head; the title is set in the book serif, the author at the foot.
+ */
+@layer components {
+  .house-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-rule);
+    font-family: var(--font-display);
+  }
+  .house-cover-band {
+    flex: none;
+    height: 22cqw;
+    background: var(--bind);
+  }
+  .house-cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 9cqw 9cqw 8cqw;
+  }
+  .house-cover-rule {
+    display: block;
+    box-sizing: content-box;
+    height: 0.6cqw;
+    border-block: 1px solid var(--bind);
+  }
+  .book-lift {
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+  .group:is(:hover, :focus-visible) .book-lift {
+    transform: translateY(-4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group:is(:hover, :focus-visible) .book-lift {
+      transform: none;
+    }
+  }
+}
+
+/* Journal post body (Blogger content), set as a printed article. */
 @layer components {
   .blog-body {
     font-size: 1.0625rem;
-    line-height: 1.95;
+    line-height: 1.85;
     color: var(--color-ink);
     overflow-wrap: anywhere;
   }
@@ -326,33 +362,34 @@ main:has(> .showroom:last-child) + footer {
   .blog-body h3,
   .blog-body h4 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.3;
     margin-top: 1.8em;
+    max-width: none;
   }
-  .blog-body h2 { font-size: 1.75em; }
-  .blog-body h3 { font-size: 1.4em; }
-  .blog-body h4 { font-size: 1.2em; }
+  .blog-body h2 { font-size: 1.6em; }
+  .blog-body h3 { font-size: 1.3em; }
+  .blog-body h4 { font-size: 1.15em; }
   .blog-body b,
   .blog-body strong {
     font-weight: 700;
   }
   .blog-body a {
-    color: var(--color-forest);
+    color: var(--color-accent);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-forest) 35%, transparent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
   .blog-body a:hover {
-    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
   }
   .blog-body img {
     display: block;
     max-width: 100%;
     height: auto;
     margin: 1.5em auto;
+    border: 1px solid var(--color-rule);
   }
-  /* An image link wraps the img; don't underline it. */
   .blog-body a:has(> img) {
     text-decoration: none;
   }
@@ -366,13 +403,13 @@ main:has(> .showroom:last-child) + footer {
     margin-top: 0.35em;
   }
   .blog-body blockquote {
-    background: var(--color-panel);
-    padding: 0.75em 1.25em;
-    
+    border-left: 2px solid var(--color-ink);
+    padding: 0.25em 0 0.25em 1.25em;
+    font-style: italic;
   }
   .blog-body hr {
     border: 0;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--color-rule);
     margin: 2em auto;
     width: 40%;
   }
@@ -383,7 +420,7 @@ main:has(> .showroom:last-child) + footer {
   }
   .blog-body td,
   .blog-body th {
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--color-rule);
     padding: 0.4em 0.6em;
   }
   .blog-body iframe {
@@ -393,99 +430,10 @@ main:has(> .showroom:last-child) + footer {
     height: auto;
     margin: 1.5em auto;
   }
-  /* Emoji-only lines the author uses as section breaks. */
   .blog-body .divider {
     display: block;
     text-align: center;
     letter-spacing: 0.3em;
     margin: 0.6em 0;
-  }
-}
-
-/* Home, first viewport: the showroom. Headline and copy, the edition centred, its particulars beside it at every width. */
-@layer components {
-  .folio-hero {
-    display: grid;
-    grid-template-areas: "title" "feature" "copy";
-    gap: 1.75rem;
-    padding-block: 1.75rem 3.5rem;
-  }
-  .fh-title { grid-area: title; }
-  .fh-copy { grid-area: copy; }
-  .fh-feature {
-    grid-area: feature;
-    display: grid;
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: 1.25rem;
-  }
-  @media (width >= 40rem) {
-    .fh-feature { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
-  }
-  @media (width >= 64rem) {
-    .fh-feature { grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; }
-  }
-  /* Three columns need room: below 80rem the cover sits beside its details instead. */
-  @media (width >= 80rem) {
-    .folio-hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      grid-template-areas: "title book details" "copy book details";
-      align-content: center;
-      column-gap: clamp(2.5rem, 4.5vw, 4rem);
-      row-gap: 0;
-      min-height: min(48rem, 100svh - 7.5rem);
-      padding-block: 4rem 5rem;
-    }
-    .fh-title { align-self: end; padding-bottom: 1.75rem; }
-    .fh-copy { align-self: start; }
-    .fh-feature { display: contents; }
-    .fh-book { grid-area: book; align-self: center; }
-    .fh-details { grid-area: details; align-self: center; }
-  }
-}
-
-/* House cover: cloth in the collection colour, a double foil frame, centred lettering. */
-@layer components {
-  .house-cover {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 17cqw 12cqw 12cqw;
-    color: #fff;
-    font-family: var(--font-display);
-  }
-  .house-cover::before,
-  .house-cover::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    transition: border-color 450ms var(--ease-weave);
-  }
-  .house-cover::before {
-    inset: 5cqw;
-    border: 1px solid var(--color-gold-light);
-  }
-  .house-cover::after {
-    inset: 6.6cqw;
-    border: 1px solid color-mix(in srgb, var(--color-gold-light) 55%, transparent);
-  }
-  .group:is(:hover, :focus-visible) .book-shadow {
-    transform: translateY(-4px);
-    box-shadow:
-      0 30px 40px -18px rgb(9 32 27 / 0.6),
-      0 6px 14px -2px rgb(9 32 27 / 0.2);
-  }
-  .group:is(:hover, :focus-visible) .house-cover::after {
-    border-color: var(--color-gold-light);
-  }
-}
-
-@layer components {
-  .kara-row:is(:hover, :focus-visible) .kara::after {
-    transform: scaleY(2.5);
   }
 }

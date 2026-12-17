@@ -9,7 +9,7 @@ export function AdminNavLink({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`flex min-h-11 items-center px-4 pt-1 whitespace-nowrap transition-colors ${active ? "bg-white text-forest-deep shadow-[inset_0_-3px_0_var(--color-gold)]" : "text-white hover:bg-forest"}`}
+      className={`flex min-h-10 items-center border-l-2 px-4 pt-1 whitespace-nowrap transition-colors ${active ? "border-ink bg-paper font-medium text-ink" : "border-transparent text-ink-2 hover:bg-paper-3 hover:text-ink"}`}
     >
       {label}
     </Link>

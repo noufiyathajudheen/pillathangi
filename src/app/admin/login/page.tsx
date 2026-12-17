@@ -8,13 +8,13 @@ export const metadata = { title: "Sign in" };
 export default function LoginPage() {
   return (
     <div className="grid min-h-dvh place-items-center px-4">
-      <div className="w-full max-w-md bg-white">
-        <span className="kasavu" aria-hidden />
-        <div className="border border-t-0 border-line p-8 sm:p-10">
+      <div className="w-full max-w-md bg-paper">
+        <span className="rule-double" aria-hidden />
+        <div className="border-b border-rule-2 p-8 sm:p-10">
         <div className="mb-8 flex items-center gap-4">
           <Image src="/brand/mark.png" alt="" width={52} height={52} />
           <div>
-            <p className="text-2xl leading-tight">Pillathaangi</p>
+            <p className="font-display text-2xl leading-tight font-bold">Pillathaangi</p>
             <p className="text-muted">Admin</p>
           </div>
         </div>

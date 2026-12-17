@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { storageUrl } from "@/lib/supabase/env";
 import { contributorName, leadContributor } from "@/lib/format";
 import { fitToWidth } from "@/lib/lettering";
@@ -6,20 +7,19 @@ import { kara } from "@/lib/kara";
 import type { Book } from "@/lib/types";
 
 type CoverBook = Pick<Book, "title_ml" | "title_en" | "cover_path" | "sort_order" | "contributors"> & {
-  collection?: { slug: string } | null;
+  collection?: { slug: string; name_ml?: string | null } | null;
   editions?: Pick<Book["editions"][number], "pages">[];
 };
 
-/** The series letters every title at one size; a title steps down only when its longest word cannot fit. */
+/** The series sets every title at one size; a title steps down only when its longest word cannot fit. */
 function titleSize(title: string) {
-  // The book serif sets about a fifth wider than the Manjari the letter units were measured in.
-  const fit = fitToWidth(title, 60, false);
-  return Math.min(9.4, fit);
+  // The units were measured in Manjari; the bold book serif sets about a fifth wider.
+  return Math.min(13, fitToWidth(title, 78, false) * 0.8);
 }
 
 /**
- * The real cover photo when one is uploaded; otherwise a cover from the house series:
- * cloth in the collection's colour inside a double foil frame, lettered in the centre.
+ * The real cover photo when one is uploaded; otherwise the house title page:
+ * paper bound in the collection's colour, the title set in the book serif, the author at the foot.
  */
 export function BookCover({
   book,
@@ -30,15 +30,15 @@ export function BookCover({
   book: CoverBook;
   priority?: boolean;
   sizes?: string;
-  /** A cast shadow and hover lift; off for thumbnails. */
+  /** A small rise on hover; off for thumbnails. */
   lift?: boolean;
 }) {
   const src = storageUrl(book.cover_path);
-  const frame = `relative aspect-[2/3] w-full overflow-hidden ${lift ? "book-shadow" : ""}`;
+  const frame = `relative aspect-[2/3] w-full overflow-hidden ${lift ? "book-lift" : ""}`;
 
   if (src) {
     return (
-      <div className={`${frame} bg-panel`}>
+      <div className={`${frame} border border-rule bg-paper-2`}>
         <Image src={src} alt={book.title_en ?? book.title_ml} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
@@ -48,18 +48,35 @@ export function BookCover({
   const author = leadContributor(book);
 
   return (
-    <div className={`${frame} @container`} role="img" aria-label={book.title_en ?? book.title_ml} style={{ background: k.solid }}>
+    <div
+      className={`${frame} @container`}
+      role="img"
+      aria-label={book.title_en ?? book.title_ml}
+      style={{ "--bind": k.solid } as CSSProperties}
+    >
       <div aria-hidden className="house-cover">
-        <p lang="ml" className="hidden leading-[1.36] text-gold-light @min-[7rem]:block [overflow-wrap:anywhere]" style={{ fontSize: `${titleSize(book.title_ml)}cqw` }}>
-          {book.title_ml}
-        </p>
-        {book.title_en && <p className="mt-[4cqw] hidden text-[5.6cqw] leading-snug text-white/85 italic @min-[9rem]:block">{book.title_en}</p>}
-        <span className="mt-[7cqw] hidden h-px w-[20cqw] bg-gold-light @min-[9rem]:block" />
-        {author && (
-          <p lang="ml" className="mt-auto hidden text-[5.4cqw] leading-snug text-gold-light @min-[9rem]:block">
-            {contributorName("ml", author)}
+        <span className="house-cover-band" />
+        <div className="house-cover-body">
+          {book.collection?.name_ml && (
+            <p lang="ml" className="mb-[6cqw] hidden font-body text-[5.2cqw] leading-snug text-muted @min-[9rem]:block">
+              {book.collection.name_ml}
+            </p>
+          )}
+          <p
+            lang="ml"
+            className="leading-[1.3] font-bold text-ink [overflow-wrap:normal]"
+            style={{ fontSize: `${titleSize(book.title_ml)}cqw` }}
+          >
+            {book.title_ml}
           </p>
-        )}
+          <span className="house-cover-rule mt-[8cqw] hidden w-[30cqw] @min-[7rem]:block" />
+          {author && (
+            <p lang="ml" className="mt-[6cqw] hidden font-body text-[6.2cqw] leading-snug text-ink-2 @min-[9rem]:block">
+              {contributorName("ml", author)}
+            </p>
+          )}
+          <p lang="ml" className="mt-auto hidden font-display text-[5.6cqw] font-bold text-[var(--bind)] @min-[9rem]:block">പിള്ളതാങ്ങി</p>
+        </div>
       </div>
     </div>
   );

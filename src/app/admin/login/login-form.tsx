@@ -36,7 +36,7 @@ export function LoginForm() {
         <span className="mb-1 block">Password</span>
         <input name="password" type="password" autoComplete="current-password" required className="field" />
       </label>
-      {error && <p role="alert" className="text-danger">{error}</p>}
+      {error && <p role="alert" className="text-error">{error}</p>}
       <button type="submit" disabled={pending} className="btn btn-primary w-full">
         {pending ? "Signing in…" : "Sign in"}
       </button>

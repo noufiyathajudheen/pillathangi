@@ -37,13 +37,13 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
   return (
     <>
       {monthLabel && (
-        <p className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-1 bg-panel px-5 pt-3 pb-2">
+        <p className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-1 border-y border-rule bg-paper-2 px-5 pt-3 pb-2">
           {locale === "ml" ? `${monthLabel}-ലെ ലേഖനങ്ങൾ (${filtered.length})` : `Posts from ${monthLabel} (${filtered.length})`}
           <Link href={pathname} className="ml-auto inline-flex min-h-11 items-center link-underline">{locale === "ml" ? "എല്ലാം കാണുക" : "Show all"}</Link>
         </p>
       )}
       {labels.length > 0 && (
-        <div className="mb-10 flex gap-8 overflow-x-auto border-b border-line [scrollbar-width:none]">
+        <div className="mb-10 flex gap-8 overflow-x-auto border-b border-rule [scrollbar-width:none]" role="tablist">
           {[null, ...labels].map((l) => (
             <button
               key={l ?? "all"}
@@ -52,7 +52,9 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
                 setLabel(l);
                 setShown(PAGE);
               }}
-              className={`min-h-12 shrink-0 border-b-[3px] pt-1 text-lg whitespace-nowrap ${label === l ? "border-gold text-forest" : "border-transparent text-muted hover:text-ink"}`}
+              aria-selected={label === l}
+              role="tab"
+              className="tab text-lg"
             >
               {l ?? t.journal.all}
             </button>
@@ -60,9 +62,9 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
         </div>
       )}
       {lead && (
-        <div className="grid gap-11">
+        <div className="grid gap-10">
           <PostCard post={lead} locale={locale} large={Boolean(lead.image)} />
-          <div className="space-y-11">
+          <div className="divide-y divide-rule border-t border-rule [&>*]:py-7">
             {rest.slice(0, 3).map((p) => (
               <PostCard key={p.id} post={p} locale={locale} />
             ))}
@@ -70,7 +72,7 @@ export function JournalList({ posts, locale }: { posts: ListPost[]; locale: Loca
         </div>
       )}
       {rest.length > 3 && (
-        <div className="mt-11 space-y-11">
+        <div className="divide-y divide-rule [&>*]:py-7">
           {rest.slice(3, shown).map((p) => (
             <PostCard key={p.id} post={p} locale={locale} />
           ))}

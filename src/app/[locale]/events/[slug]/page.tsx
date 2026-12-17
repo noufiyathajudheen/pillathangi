@@ -70,11 +70,11 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
     <div className="container-page pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <nav aria-label="Breadcrumb" className="mb-8">
-        <Link href={`/${locale}/events`} className="inline-flex min-h-11 items-center gap-2.5 decoration-gold underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.events.back}</span></Link>
+        <Link href={`/${locale}/events`} className="inline-flex min-h-11 items-center gap-2.5 decoration-accent underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.events.back}</span></Link>
       </nav>
       <div className={`grid gap-x-16 gap-y-10 ${poster ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : "max-w-4xl"}`}>
         {poster && (
-          <a href={poster} target="_blank" rel="noopener" className="relative block aspect-[3/4] overflow-hidden bg-panel">
+          <a href={poster} target="_blank" rel="noopener" className="relative block aspect-[3/4] overflow-hidden bg-paper-2">
             <Image src={poster} alt={title} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain" priority />
           </a>
         )}
@@ -82,12 +82,12 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
           <h1 className="page-title">{title}</h1>
           <dl className="mt-7 space-y-4 text-lg">
             <div className="flex gap-3">
-              <dt className="pt-1 text-forest"><IconCalendar /><span className="sr-only">{t.events.when}</span></dt>
+              <dt className="pt-1 text-accent"><IconCalendar /><span className="sr-only">{t.events.when}</span></dt>
               <dd><EventDate event={event} locale={locale} /></dd>
             </div>
             {event.venue && (
               <div className="flex gap-3">
-                <dt className="pt-1 text-forest"><IconPin /><span className="sr-only">{t.events.venue}</span></dt>
+                <dt className="pt-1 text-accent"><IconPin /><span className="sr-only">{t.events.venue}</span></dt>
                 <dd>
                   {event.venue}
                   {event.address && <span className="block text-muted">{event.address}</span>}

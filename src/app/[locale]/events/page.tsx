@@ -25,14 +25,14 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
     <div className="container-page">
       <h2 className="section-title mt-16">{t.events.upcoming}</h2>
       {upcoming.length === 0 ? (
-        <p className="mt-4 max-w-prose bg-panel px-6 pt-6 pb-5 text-lg">{t.events.none}</p>
+        <p className="mt-4 max-w-prose bg-paper-2 px-6 pt-6 pb-5 text-lg">{t.events.none}</p>
       ) : (
         upcoming.map((e) => <EventCard key={e.id} event={e} locale={locale} />)
       )}
 
       {past.length > 0 && (
         <details className="mt-20">
-          <summary className="section-title flex items-center gap-4"><IconChevron className="size-6 text-gold-text" />{t.events.past} ({past.length})</summary>
+          <summary className="section-title flex items-center gap-4"><IconChevron className="size-6 text-accent" />{t.events.past} ({past.length})</summary>
           <div className="mt-4">
             {past.map((e) => (
               <EventCard key={e.id} event={e} locale={locale} />

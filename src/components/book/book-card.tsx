@@ -1,22 +1,22 @@
 import Link from "next/link";
 import { BookCover } from "./book-cover";
-import { contributorName, formatPrice, leadContributor, lowestPrice, primaryTitle, secondaryTitle } from "@/lib/format";
+import { formatPrice, lowestPrice, primaryTitle, secondaryTitle } from "@/lib/format";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Book, Locale } from "@/lib/types";
 
+/** One book on the shelf: its cover (which carries the author), the title in the head face, and the price in the listings face. */
 export function BookCard({ book, locale, priority }: { book: Book; locale: Locale; priority?: boolean }) {
   const t = getDictionary(locale);
-  const author = leadContributor(book);
   const price = lowestPrice(book);
   const second = secondaryTitle(locale, book);
 
   return (
-    <Link href={`/${locale}/books/${book.slug}`} className="group block text-center">
+    <Link href={`/${locale}/books/${book.slug}`} className="group block">
       <BookCover book={book} priority={priority} />
-      <div className="mt-6">
+      <div className="mt-5">
         <h3
           lang={locale === "en" && book.title_en ? "en" : "ml"}
-          className="font-display text-lg leading-snug decoration-gold decoration-1 underline-offset-[6px] group-hover:underline sm:text-xl"
+          className="text-[1.125rem] leading-snug decoration-accent decoration-1 underline-offset-[0.2em] group-hover:underline sm:text-[1.25rem]"
         >
           {primaryTitle(locale, book)}
         </h3>
@@ -25,16 +25,15 @@ export function BookCard({ book, locale, priority }: { book: Book; locale: Local
             {second}
           </p>
         )}
-        {author && <p className="mt-0.5 text-sm text-muted">{contributorName(locale, author)}</p>}
-        <p className="mt-2 text-lg text-gold-text tabular-nums">
+        <p className="mt-3 border-t border-rule pt-2.5">
           {book.status === "forthcoming" ? (
-            <span className="text-base text-gold-text">{t.books.forthcoming}</span>
+            <span className="text-sm text-accent">{t.books.forthcoming}</span>
           ) : price !== null ? (
-            <>
-              {book.editions.length > 1 && locale === "en" && <span className="text-sm text-muted">{t.books.from} </span>}
+            <span className="agate text-[1.0625rem]">
+              {book.editions.length > 1 && locale === "en" && <span className="font-body text-sm text-muted">{t.books.from} </span>}
               {formatPrice(price)}
-              {book.editions.length > 1 && locale === "ml" && <span className="text-sm text-muted"> {t.books.from}</span>}
-            </>
+              {book.editions.length > 1 && locale === "ml" && <span className="font-body text-sm text-muted"> {t.books.from}</span>}
+            </span>
           ) : null}
         </p>
       </div>

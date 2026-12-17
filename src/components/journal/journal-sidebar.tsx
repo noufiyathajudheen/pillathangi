@@ -31,13 +31,13 @@ export function JournalSidebar({
   return (
     <aside className="space-y-14">
       <section>
-        <h2 className="mb-5 text-2xl">{ml ? "പുതിയ ലേഖനങ്ങൾ" : "Recent posts"}</h2>
+        <h2 className="mb-5 border-b-2 border-ink pb-2 text-[1.375rem]">{ml ? "പുതിയ ലേഖനങ്ങൾ" : "Recent posts"}</h2>
         <ul className="space-y-5">
           {recent.map((p) => (
             <li key={p.id}>
               <Link href={`/${locale}/journal/${p.slug}`} className="group flex items-start justify-between gap-4">
                 <span>
-                  <span className="line-clamp-2 leading-snug decoration-gold underline-offset-4 group-hover:underline">{p.title}</span>
+                  <span className="line-clamp-2 leading-snug decoration-accent underline-offset-[0.18em] group-hover:underline">{p.title}</span>
                   <span className="mt-1 block text-sm text-muted">{formatDate(p.published, locale)}</span>
                 </span>
                 {p.image && <PostImage src={p.image} className="size-14 shrink-0" />}
@@ -49,25 +49,25 @@ export function JournalSidebar({
 
       {book && (
         <section>
-          <h2 className="mb-5 text-2xl">{ml ? "ഈ മാസത്തെ പുസ്തകം" : "Book of the month"}</h2>
+          <h2 className="mb-5 border-b-2 border-ink pb-2 text-[1.375rem]">{ml ? "ഈ മാസത്തെ പുസ്തകം" : "Book of the month"}</h2>
           <Link href={`/${locale}/books/${book.slug}`} className="group grid grid-cols-[96px_1fr] gap-5">
             <BookCover book={book} sizes="96px" />
             <span>
-              <span className="text-lg leading-snug decoration-gold underline-offset-4 group-hover:underline">{primaryTitle(locale, book)}</span>
-              {lowestPrice(book) !== null && <span className="mt-1 block">{formatPrice(lowestPrice(book)!)}</span>}
-              <span className="mt-3 inline-block text-forest link-underline">{ml ? "പുസ്തകം കാണുക" : "View the book"}</span>
+              <span className="text-lg leading-snug decoration-accent underline-offset-[0.18em] group-hover:underline">{primaryTitle(locale, book)}</span>
+              {lowestPrice(book) !== null && <span className="agate mt-1 block">{formatPrice(lowestPrice(book)!)}</span>}
+              <span className="mt-3 inline-block link">{ml ? "പുസ്തകം കാണുക" : "View the book"}</span>
             </span>
           </Link>
         </section>
       )}
 
       <section>
-        <h2 className="mb-5 text-2xl">{ml ? "ആർക്കൈവ്" : "Archive"}</h2>
+        <h2 className="mb-5 border-b-2 border-ink pb-2 text-[1.375rem]">{ml ? "ആർക്കൈവ്" : "Archive"}</h2>
         <div className="space-y-2">
           {years.map((y, i) => (
             <details key={y} open={i === 0}>
               <summary className="flex min-h-11 items-center gap-2.5 text-lg">
-                <IconChevron className="text-gold-text" />
+                <IconChevron className="text-accent" />
                 <span className="pt-1">{y} <span className="text-muted">({months.filter((m) => m.year === y).reduce((s, m) => s + m.count, 0)})</span></span>
               </summary>
               <ul className="mb-3 pl-[1.625rem]">
@@ -75,7 +75,7 @@ export function JournalSidebar({
                   .filter((m) => m.year === y)
                   .map((m) => (
                     <li key={m.key}>
-                      <Link href={`/${locale}/journal?m=${m.key}`} className="inline-flex min-h-9 items-center decoration-gold underline-offset-4 hover:underline">
+                      <Link href={`/${locale}/journal?m=${m.key}`} className="inline-flex min-h-9 items-center decoration-accent underline-offset-[0.18em] hover:underline">
                         {monthName(m.year, m.month, locale)} ({m.count})
                       </Link>
                     </li>

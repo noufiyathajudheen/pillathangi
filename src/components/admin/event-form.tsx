@@ -108,17 +108,17 @@ export function EventForm({ initial }: { initial: EventInput }) {
       <div className="space-y-6">
         <Card title="Publish">
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={ev.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-forest" />
+            <input type="checkbox" checked={ev.is_published} onChange={(e) => set("is_published", e.target.checked)} className="accent-accent" />
             Show on the website
           </label>
           <button type="submit" disabled={pending} className="btn btn-primary w-full">{pending ? "Saving…" : "Save"}</button>
-          {message && <p className={`text-sm ${message.ok ? "text-forest" : "text-danger"}`}>{message.text}</p>}
+          {message && <p className={`text-sm ${message.ok ? "text-accent" : "text-error"}`}>{message.text}</p>}
           {ev.id && (
-            <div className="flex justify-between border-t border-line pt-4 text-sm">
+            <div className="flex justify-between border-t border-rule pt-4 text-sm">
               <Link href={`/ml/events/${initial.slug}`} target="_blank" className="link-underline">View on site <IconOut className="inline" /></Link>
               <button
                 type="button"
-                className="text-danger link-underline"
+                className="text-error link-underline"
                 onClick={() => {
                   if (window.confirm("Delete this event permanently? This cannot be undone.")) {
                     startTransition(async () => {

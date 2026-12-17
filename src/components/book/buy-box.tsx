@@ -43,8 +43,8 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-        <p className="text-5xl leading-none tabular-nums">{formatPrice(edition.price_inr)}</p>
-        <p className={available ? "text-forest" : "text-danger"}>{available ? t.book.inStock : t.book.outOfStock}</p>
+        <p className="agate text-[3rem] leading-none">{formatPrice(edition.price_inr)}</p>
+        <p className={available ? "text-accent" : "text-error"}>{available ? t.book.inStock : t.book.outOfStock}</p>
       </div>
 
       {book.editions.length > 1 && (
@@ -54,7 +54,7 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
             {book.editions.map((e) => (
               <label
                 key={e.id}
-                className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 border px-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest ${e.id === editionId ? "border-forest bg-panel shadow-[inset_0_-3px_0_var(--color-gold)]" : "border-line hover:border-forest"}`}
+                className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 border px-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${e.id === editionId ? "border-ink bg-paper-2 shadow-[inset_0_-2px_0_var(--color-ink)]" : "border-field hover:border-ink"}`}
               >
                 <span className="flex items-center gap-3">
                   <input
@@ -63,11 +63,11 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
                     value={e.id}
                     checked={e.id === editionId}
                     onChange={() => setEditionId(e.id)}
-                    className="size-4 shrink-0 accent-forest"
+                    className="size-4 shrink-0 accent-accent"
                   />
                   <span className="pt-1">{editionLabel(locale, e)}</span>
                 </span>
-                <span className="pt-1 tabular-nums">{formatPrice(e.price_inr)}</span>
+                <span className="agate pt-1">{formatPrice(e.price_inr)}</span>
               </label>
             ))}
           </div>
@@ -75,20 +75,20 @@ export function BuyBox({ locale, book, cover, whatsappNumber }: Props) {
       )}
 
       <div className="flex flex-wrap gap-3">
-        <div className="flex items-center border border-[#788b83]" role="group" aria-label={t.book.quantity}>
+        <div className="flex items-center border border-field" role="group" aria-label={t.book.quantity}>
           <button
             type="button"
-            className="grid size-12 place-items-center hover:bg-panel disabled:text-muted/50"
+            className="grid size-12 place-items-center hover:bg-paper-2 disabled:text-muted/50"
             aria-label={t.book.less}
             disabled={qty <= 1}
             onClick={() => setQty((q) => Math.max(1, q - 1))}
           >
             <IconMinus />
           </button>
-          <span className="w-8 pt-1 text-center tabular-nums" aria-live="polite">{qty}</span>
+          <span className="agate w-8 pt-0.5 text-center" aria-live="polite">{qty}</span>
           <button
             type="button"
-            className="grid size-12 place-items-center hover:bg-panel"
+            className="grid size-12 place-items-center hover:bg-paper-2"
             aria-label={t.book.more}
             onClick={() => setQty((q) => Math.min(99, q + 1))}
           >

@@ -27,14 +27,22 @@ export const lowestPrice = (book: Pick<Book, "editions">) =>
 export const editionLabel = (locale: Locale, e: Pick<Edition, "label_ml" | "label_en">) =>
   pick(locale, e.label_ml, e.label_en);
 
+/**
+ * Dates are assembled from their parts in a fixed order, so the server (Node's ICU) and the
+ * browser (its own ICU) print the same string and hydration matches.
+ */
 export function formatDate(iso: string, locale: Locale, opts?: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(locale === "ml" ? "ml-IN" : "en-IN", {
+  const parts = new Intl.DateTimeFormat(locale === "ml" ? "ml-IN" : "en-IN", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "Asia/Kolkata",
     ...opts,
-  }).format(new Date(iso));
+  }).formatToParts(new Date(iso));
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  const weekday = get("weekday");
+  const date = locale === "ml" ? `${get("year")}, ${get("month")} ${get("day")}` : `${get("day")} ${get("month")} ${get("year")}`;
+  return weekday ? `${weekday}, ${date}` : date;
 }
 
 /** Text normalisation for search: case-insensitive, strips zero-width joiners and punctuation. */
