@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
 import { getAdjacentPosts, getBlogPost, getBlogPosts } from "@/lib/blogger";
 import { getFeaturedBook } from "@/lib/data";
@@ -35,7 +37,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/journal/
   };
 }
 
-export default async function PostPage({ params }: PageProps<"/[locale]/journal/[slug]">) {
+// The page shell renders at once; the part that reads the URL streams in behind a placeholder.
+export default function PostPage({ params }: PageProps<"/[locale]/journal/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton variant="page" />}>
+      <PostContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[slug]">["params"] }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const post = await getBlogPost(slug);

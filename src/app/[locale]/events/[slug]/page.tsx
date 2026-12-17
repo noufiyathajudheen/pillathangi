@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
 import { getEvent, getEvents, getSettings } from "@/lib/data";
 import { pick } from "@/lib/format";
@@ -30,7 +32,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/events/[
   };
 }
 
-export default async function EventPage({ params }: PageProps<"/[locale]/events/[slug]">) {
+// The page shell renders at once; the part that reads the URL streams in behind a placeholder.
+export default function EventPage({ params }: PageProps<"/[locale]/events/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton variant="page" />}>
+      <EventContent params={params} />
+    </Suspense>
+  );
+}
+
+async function EventContent({ params }: { params: PageProps<"/[locale]/events/[slug]">["params"] }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const event = await getEvent(slug);

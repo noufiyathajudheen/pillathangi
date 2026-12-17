@@ -1,13 +1,14 @@
 import { getReviews } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { getDictionary } from "@/i18n/dictionaries";
-import { IconStar } from "@/components/icons";
+import { IconChevron, IconStar } from "@/components/icons";
 import { ReviewForm } from "./review-form";
+import { ReviewCarousel, type CarouselReview } from "./review-carousel";
 import type { Locale } from "@/lib/types";
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="inline-flex gap-0.5 text-gold-text" aria-label={`${value} / 5`}>
+    <span className="inline-flex gap-0.5 text-gold" aria-label={`${value} / 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <IconStar key={n} width={18} height={18} filled={n <= Math.round(value)} />
       ))}
@@ -15,61 +16,55 @@ function Stars({ value }: { value: number }) {
   );
 }
 
-/** Rating summary, approved reviews and the review form. */
+/** The readers' voice on the white page: a slim summary, one quotation at a time, the form folded below. */
 export async function ReviewsSection({ bookId, locale }: { bookId: string; locale: Locale }) {
   const t = getDictionary(locale);
   const { reviews, summary } = await getReviews(bookId);
-  const max = Math.max(1, ...summary.stars);
+  const items: CarouselReview[] = reviews.map((r) => ({
+    id: r.id,
+    name: r.name,
+    meta: [r.role, r.town].filter(Boolean).join(", ") || null,
+    date: formatDate(r.created_at, locale),
+    rating: r.rating,
+    body: r.body,
+  }));
 
   return (
-    <section className="bg-panel" aria-labelledby="reviews-title">
-      <div className="container-page grid gap-x-20 gap-y-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div>
+    <section className="border-t border-line" aria-labelledby="reviews-title">
+      <div className="container-page py-20 lg:py-28">
+        <div className="flex flex-col items-center text-center">
           <h2 id="reviews-title" className="section-title">{t.reviews.title}</h2>
+          <span className="foil-rule mt-5" aria-hidden />
           {summary.review_count > 0 && (
-            <>
-              <p className="mt-5 text-5xl leading-none tabular-nums">{summary.average.toFixed(1)}</p>
+            <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-muted">
+              <span className="font-display text-3xl leading-none text-ink tabular-nums">{summary.average.toFixed(1)}</span>
               <Stars value={summary.average} />
-              <p className="mt-1 text-muted">{t.reviews.count(summary.review_count)}</p>
-              <ul className="mt-6 max-w-xs space-y-2">
-                {[5, 4, 3, 2, 1].map((n) => (
-                  <li key={n} className="flex items-center gap-3 text-sm">
-                    <span className="w-2">{n}</span>
-                    <span className="h-1.5 flex-1 bg-white">
-                      <span className="block h-full bg-gold" style={{ width: `${(summary.stars[n - 1] / max) * 100}%` }} />
-                    </span>
-                    <span className="w-4 text-right tabular-nums">{summary.stars[n - 1]}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
+              <span aria-hidden>·</span>
+              <span>{t.reviews.count(summary.review_count)}</span>
+            </p>
           )}
         </div>
-        <div>
-          {reviews.length === 0 ? (
-            <p className="text-lg">{t.reviews.none}</p>
+
+        <div className="mt-14">
+          {items.length === 0 ? (
+            <p className="mx-auto max-w-md text-center font-display text-xl leading-relaxed font-light text-muted">{t.reviews.none}</p>
           ) : (
-            <ul className="space-y-9">
-              {reviews.map((r) => (
-                <li key={r.id}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-lg">
-                      <span className="font-bold">{r.name}</span>
-                      {(r.role || r.town) && <span className="text-base text-muted">, {[r.role, r.town].filter(Boolean).join(", ")}</span>}
-                    </p>
-                    <p className="text-sm text-muted">{formatDate(r.created_at, locale)}</p>
-                  </div>
-                  <Stars value={r.rating} />
-                  <p className="mt-2 max-w-prose whitespace-pre-line">{r.body}</p>
-                </li>
-              ))}
-            </ul>
+            <ReviewCarousel
+              reviews={items}
+              labels={{ prev: t.reviews.prev, next: t.reviews.next, region: t.reviews.title, of: items.map((_, i) => t.reviews.of(i + 1, items.length)) }}
+            />
           )}
-          <div className="mt-14">
-            <h3 className="mb-6 text-2xl">{t.reviews.write}</h3>
+        </div>
+
+        <details className="mx-auto mt-14 max-w-5xl">
+          <summary className="btn btn-outline mx-auto flex w-fit gap-3 px-8">
+            {t.reviews.write}
+            <IconChevron className="size-5 text-gold-text" />
+          </summary>
+          <div className="mt-8">
             <ReviewForm bookId={bookId} locale={locale} />
           </div>
-        </div>
+        </details>
       </div>
     </section>
   );

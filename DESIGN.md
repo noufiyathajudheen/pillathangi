@@ -360,6 +360,13 @@ Every inner page opens in the showroom: a centred light serif title, a 4rem gold
 ### House cover
 The cover stands in until a photo is uploaded; the photo then fills the same 2:3 frame. Cloth in the collection's kara holds a double foil frame (a gold-light line inset 5% of the width, and a 55% gold-light line inset 6.6%) and centred serif lettering: the Malayalam title in gold-light, sized to fit its longest word, the English title in white at 85% italic, a short foil rule, and the author in gold-light at the foot. Lettering drops away below 7rem to 9rem of width, leaving cloth and frame. On hover the inner frame brightens to full foil as the cover lifts.
 
+### Reader reviews
+A white section on the book page, opened by a full-width hairline. A centred serif heading over the foil rule, then a slim summary line (serif average in ink, gold stars, count in muted). Reviews show one at a time as a printed quotation: gold stars, the text in the display serif at clamp(1.375rem, 2.6vw, 2rem) light between gold quote marks, the name in gold-text serif with role and town in muted, the date below. Square forest-outlined previous / next buttons (filled forest on hover) with a "1 / n" count between; arrow keys also step. Each quotation enters with a 600ms fade, 4px blur and 6px rise on the shared easing, off under reduced motion. "Write a review" is an outline button that opens the form.
+
+The review form is a two-part card (max 64rem, hairline border). Left, a 20rem paper-tinted side panel: "Write a review" in display serif 1.75rem, a 3rem foil rule, a muted invitation line and the moderation note, then the rating: five 26px gold stars (radio semantics, hover preview, arrow keys) with the rating named in gold-text serif. Right, on white: name and town side by side, role and review full width, all in the standard `field` box with the label 6px above and "· optional" in muted where it applies; the primary submit sits bottom right. Below 1024px the side panel stacks above the fields and the submit runs full width. The thank-you replaces the card with a foil rule over forest serif on paper.
+
+When a page ends in a green band, the footer meets it with no gap, divided by a foil hairline.
+
 ## Do's and Don'ts
 
 ### Do:

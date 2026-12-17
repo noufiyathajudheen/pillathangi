@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
 import { getBooks, getCollections } from "@/lib/data";
 import { pick } from "@/lib/format";
@@ -21,7 +23,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/collecti
   return { title: pick(locale, c.name_ml, c.name_en), description: pick(locale, c.description_ml, c.description_en) };
 }
 
-export default async function CollectionPage({ params }: PageProps<"/[locale]/collections/[slug]">) {
+// The page shell renders at once; the part that reads the URL streams in behind a placeholder.
+export default function CollectionPage({ params }: PageProps<"/[locale]/collections/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton variant="page" />}>
+      <CollectionContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CollectionContent({ params }: { params: PageProps<"/[locale]/collections/[slug]">["params"] }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
