@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
+import { breadcrumbLd, ldHtml, organizationLd, pageMetadata } from "@/lib/seo";
 import { getAdjacentPosts, getBlogPost, getBlogPosts } from "@/lib/blogger";
 import { getFeaturedBook } from "@/lib/data";
 import { formatDate } from "@/lib/format";
@@ -23,18 +24,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/journal/
   const { locale, slug } = await params;
   const post = await getBlogPost(slug);
   if (!post || !isLocale(locale)) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/journal/${slug}`,
     title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/${locale}/journal/${slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: post.published,
-      images: post.image ? [post.image] : undefined,
-    },
-  };
+    description: post.excerpt || `${post.title}. ${getDictionary(locale).journal.intro}`,
+    image: post.image,
+    type: "article",
+    publishedTime: post.published,
+    modifiedTime: post.updated,
+    malayalamOnly: true,
+  });
 }
 
 // The page shell renders at once; the part that reads the URL streams in behind a placeholder.
@@ -59,19 +59,21 @@ async function PostContent({ params }: { params: PageProps<"/[locale]/journal/[s
   const url = `${SITE_URL}/${locale}/journal/${post.slug}`;
 
   const ld = {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     datePublished: post.published,
     dateModified: post.updated,
+    description: post.excerpt || `${post.title}. ${getDictionary(locale).journal.intro}`,
     image: post.image ?? undefined,
-    url,
-    publisher: { "@type": "Organization", name: "Pillathaangi Pothakam", url: SITE_URL },
+    inLanguage: "ml",
+    url: `${SITE_URL}/ml/journal/${post.slug}`,
+    author: organizationLd,
+    publisher: organizationLd,
   };
 
   return (
     <div className="container-page pt-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(ld, breadcrumbLd(locale, [{ name: t.journal.title, path: "/journal" }, { name: post.title, path: `/journal/${post.slug}` }]))} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <Link href={`/${locale}/journal`} className="inline-flex min-h-11 items-center gap-2.5 decoration-accent underline-offset-[0.2em] hover:underline"><IconBack /><span className="pt-1">{t.journal.back}</span></Link>
       </nav>

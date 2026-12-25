@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
+import { breadcrumbLd, ldHtml, pageMetadata } from "@/lib/seo";
 import { getBooks, getCollections } from "@/lib/data";
 import { pick } from "@/lib/format";
 import { kara } from "@/lib/kara";
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/collecti
   if (!isLocale(locale)) return {};
   const c = (await getCollections()).find((x) => x.slug === slug);
   if (!c) return {};
-  return { title: pick(locale, c.name_ml, c.name_en), description: pick(locale, c.description_ml, c.description_en) };
+  return pageMetadata({
+    locale,
+    path: `/collections/${slug}`,
+    title: getDictionary(locale).seo.collection(pick(locale, c.name_ml, c.name_en)),
+    description: pick(locale, c.description_ml, c.description_en),
+  });
 }
 
 // The page shell renders at once; the part that reads the URL streams in behind a placeholder.
@@ -45,6 +51,15 @@ async function CollectionContent({ params }: { params: PageProps<"/[locale]/coll
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldHtml(
+          breadcrumbLd(locale, [
+            { name: t.collections.title, path: "/collections" },
+            { name: pick(locale, c.name_ml, c.name_en), path: `/collections/${c.slug}` },
+          ]),
+        )}
+      />
       <div className="container-page pt-6 lg:pt-8" style={{ "--bind": k.solid } as CSSProperties}>
         <nav aria-label="Breadcrumb">
           <Link href={`/${locale}/collections`} className="inline-flex min-h-11 items-center gap-2.5 text-sm decoration-accent underline-offset-[0.2em] hover:underline">

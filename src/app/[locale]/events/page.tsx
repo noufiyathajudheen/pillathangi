@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getEventsSplit } from "@/lib/data";
 import { IconChevron } from "@/components/icons";
 import { EventCard } from "@/components/events/event-card";
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/events">
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
-  return { title: t.events.title, description: t.events.intro };
+  return pageMetadata({ locale, path: "/events", title: t.events.title, description: t.events.intro });
 }
 
 export default async function EventsPage({ params }: PageProps<"/[locale]/events">) {

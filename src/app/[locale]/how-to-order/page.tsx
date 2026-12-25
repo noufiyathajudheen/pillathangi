@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/data";
 import { displayPhone, waLink } from "@/lib/whatsapp";
 import { IconWhatsApp } from "@/components/icons";
@@ -10,7 +11,13 @@ import { PageHead } from "@/components/page-head";
 export async function generateMetadata({ params }: PageProps<"/[locale]/how-to-order">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).howToOrder.title };
+  const t = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/how-to-order",
+    title: t.howToOrder.title,
+    description: `${t.home.steps.map((s) => s.title).join(". ")}. ${t.book.postage(null)}`,
+  });
 }
 
 export default async function HowToOrderPage({ params }: PageProps<"/[locale]/how-to-order">) {

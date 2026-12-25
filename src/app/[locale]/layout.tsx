@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { fontVariables } from "../fonts";
 import { getBooks, getSettings } from "@/lib/data";
-import { isLocale, LOCALES } from "@/i18n/dictionaries";
+import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
@@ -16,17 +16,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const ml = locale === "ml";
-  const title = ml ? "പിള്ളതാങ്ങി പൊത്തകം · സിദ്ധ ഗ്രന്ഥങ്ങൾ" : "Pillathaangi · Siddha, Varma and Kalari books";
-  const description = ml
-    ? "സിദ്ധവൈദ്യം, വർമ്മ ചികിത്സ, കളരി എന്നിവയിലെ പ്രാചീന ഗ്രന്ഥങ്ങൾ, മലയാളത്തിൽ. വാട്ട്സ്ആപ്പ് വഴി ഓർഡർ ചെയ്യാം."
-    : "Classical texts on Siddha medicine, Varma therapy and Kalari, in Malayalam. Order on WhatsApp.";
+  if (!isLocale(locale)) return {};
+  const { seo } = getDictionary(locale);
+  // Only what is safe to inherit: canonical and language links belong to each page (see lib/seo.ts).
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: ml ? "%s · പിള്ളതാങ്ങി" : "%s · Pillathaangi" },
-    description,
-    alternates: { languages: { ml: "/ml", en: "/en" } },
-    openGraph: { siteName: "Pillathaangi", locale: ml ? "ml_IN" : "en_IN", type: "website" },
+    title: { default: seo.home, template: locale === "ml" ? "%s · പിള്ളതാങ്ങി" : "%s · Pillathaangi" },
+    description: seo.homeDescription,
   };
 }
 

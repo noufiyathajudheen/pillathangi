@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getBooks, getCollections } from "@/lib/data";
 import { BookBrowser } from "@/components/book/book-browser";
 import { BookCard } from "@/components/book/book-card";
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/books">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
-  return { title: t.books.title, description: t.books.intro, alternates: { canonical: `/${locale}/books` } };
+  return pageMetadata({ locale, path: "/books", title: t.seo.books, description: `${t.books.intro} ${t.book.postage(null)}` });
 }
 
 export default async function BooksPage({ params }: PageProps<"/[locale]/books">) {

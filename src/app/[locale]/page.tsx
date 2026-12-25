@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { ldHtml, pageMetadata, siteLd } from "@/lib/seo";
 import { getBooks, getCollections, getEventsSplit, getFeaturedBook, getSettings } from "@/lib/data";
 import { getBlogPosts } from "@/lib/blogger";
 import { contributorName, formatPrice, leadContributor, lowestPrice, pick, primaryTitle, secondaryTitle } from "@/lib/format";
@@ -15,6 +17,13 @@ import { EventCard } from "@/components/events/event-card";
 import { PostCard } from "@/components/journal/post-card";
 import { SectionHead } from "@/components/section-head";
 import { IconArrow, IconWhatsApp } from "@/components/icons";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const { seo } = getDictionary(locale);
+  return pageMetadata({ locale, path: "", title: seo.home, absoluteTitle: true, description: seo.homeDescription });
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -43,6 +52,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(...siteLd(locale, settings))} />
       {/* First screen: the head and its line at the left, the book of the month offered as a printed listing at the right. */}
       <section className="container-page">
         <div className="grid items-center gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-12 py-12 lg:min-h-[min(40rem,calc(100svh-9rem))] lg:grid-cols-12 lg:py-16">

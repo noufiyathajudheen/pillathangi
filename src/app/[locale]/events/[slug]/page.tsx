@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
+import { breadcrumbLd, ldHtml, organizationLd, pageMetadata, snippet } from "@/lib/seo";
 import { getEvent, getEvents, getSettings } from "@/lib/data";
 import { pick } from "@/lib/format";
 import { storageUrl } from "@/lib/supabase/env";
@@ -24,12 +25,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/events/[
   const { locale, slug } = await params;
   const event = await getEvent(slug);
   if (!event || !isLocale(locale)) return {};
-  const poster = storageUrl(event.poster_path);
-  return {
+  return pageMetadata({
+    locale,
+    path: `/events/${slug}`,
     title: pick(locale, event.title_ml, event.title_en),
-    description: pick(locale, event.description_ml, event.description_en).slice(0, 160),
-    openGraph: { images: poster ? [poster] : undefined },
-  };
+    description: pick(locale, event.description_ml, event.description_en) || getDictionary(locale).events.intro,
+    image: storageUrl(event.poster_path),
+  });
 }
 
 // The page shell renders at once; the part that reads the URL streams in behind a placeholder.
@@ -53,22 +55,22 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
   const poster = storageUrl(event.poster_path);
 
   const ld = {
-    "@context": "https://schema.org",
     "@type": "Event",
-    name: event.title_en ?? event.title_ml,
+    name: title,
     startDate: event.starts_at,
     endDate: event.ends_at ?? undefined,
+    eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: event.venue ? { "@type": "Place", name: event.venue, address: event.address ?? event.venue } : undefined,
     image: poster ?? undefined,
-    description: description.slice(0, 300),
+    description: snippet(description, 300) || undefined,
     url: `${SITE_URL}/${locale}/events/${event.slug}`,
-    organizer: { "@type": "Organization", name: "Pillathaangi Pothakam", url: SITE_URL },
+    organizer: organizationLd,
   };
 
   return (
     <div className="container-page pt-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldHtml(ld, breadcrumbLd(locale, [{ name: t.events.title, path: "/events" }, { name: title, path: `/events/${event.slug}` }]))} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <Link href={`/${locale}/events`} className="inline-flex min-h-11 items-center gap-2.5 decoration-accent underline-offset-[5px] hover:underline"><IconBack /><span className="pt-1">{t.events.back}</span></Link>
       </nav>

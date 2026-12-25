@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getBooks, getCollections } from "@/lib/data";
 import { CollectionRow } from "@/components/collection-row";
 import { PageHead } from "@/components/page-head";
@@ -9,7 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/collecti
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
-  return { title: t.collections.title, description: t.collections.intro };
+  return pageMetadata({ locale, path: "/collections", title: t.collections.title, description: `${t.collections.intro} ${t.books.intro}` });
 }
 
 export default async function CollectionsPage({ params }: PageProps<"/[locale]/collections">) {

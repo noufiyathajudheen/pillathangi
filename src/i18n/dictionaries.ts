@@ -18,6 +18,14 @@ const en = {
     cart: "Cart",
     menu: "Menu",
   },
+  /** Page titles for search results, where "Books" alone says too little. */
+  seo: {
+    home: "Pillathaangi · Siddha, Varma and Kalari books",
+    homeDescription: "Classical texts on Siddha medicine, Varma therapy and Kalari, in Malayalam. Order on WhatsApp.",
+    books: "Siddha, Varma and Kalari books in Malayalam",
+    collection: (name: string) => `${name}: books in Malayalam`,
+    journal: "Journal: Siddha medicine, Varma and Kalari",
+  },
   search: { placeholder: "Search books, authors, subjects", label: "Search" },
   home: {
     heroTitle: "The Siddha classics, carefully printed",
@@ -182,6 +190,14 @@ const ml: Dictionary = {
     about: "ഞങ്ങളെക്കുറിച്ച്",
     cart: "കാർട്ട്",
     menu: "മെനു",
+  },
+  seo: {
+    home: "പിള്ളതാങ്ങി പൊത്തകം · സിദ്ധ ഗ്രന്ഥങ്ങൾ",
+    homeDescription:
+      "സിദ്ധവൈദ്യം, വർമ്മ ചികിത്സ, കളരി എന്നിവയിലെ പ്രാചീന ഗ്രന്ഥങ്ങൾ, മലയാളത്തിൽ. വാട്ട്സ്ആപ്പ് വഴി ഓർഡർ ചെയ്യാം.",
+    books: "സിദ്ധവൈദ്യം, വർമ്മ ചികിത്സ, കളരി പുസ്തകങ്ങൾ",
+    collection: (name: string) => `${name} പുസ്തകങ്ങൾ`,
+    journal: "സിദ്ധവൈദ്യം, വർമ്മം, കളരി ലേഖനങ്ങൾ",
   },
   search: { placeholder: "പുസ്തകം, ഗ്രന്ഥകർത്താവ്, വിഷയം", label: "തിരയുക" },
   home: {

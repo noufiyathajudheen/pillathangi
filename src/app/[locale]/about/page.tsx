@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { PageHead } from "@/components/page-head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).about.title };
+  const { about } = getDictionary(locale);
+  return pageMetadata({ locale, path: "/about", title: about.title, description: about.body.join(" ") });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, isLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getBlogPosts } from "@/lib/blogger";
 import { getFeaturedBook } from "@/lib/data";
 import { JournalSidebar } from "@/components/journal/journal-sidebar";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/journal"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
-  return { title: t.journal.title, description: t.journal.intro };
+  return pageMetadata({ locale, path: "/journal", title: t.seo.journal, description: t.journal.intro });
 }
 
 export default async function JournalPage({ params }: PageProps<"/[locale]/journal">) {

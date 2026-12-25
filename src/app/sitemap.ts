@@ -6,23 +6,19 @@ import { SITE_URL } from "@/lib/site";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [books, collections, events, posts] = await Promise.all([getBooks(), getCollections(), getEvents(), getBlogPosts()]);
 
-  const both = (path: string, extra: Partial<MetadataRoute.Sitemap[number]> = {}): MetadataRoute.Sitemap[number] => ({
-    url: `${SITE_URL}/ml${path}`,
-    alternates: { languages: { ml: `${SITE_URL}/ml${path}`, en: `${SITE_URL}/en${path}` } },
-    ...extra,
-  });
+  // One entry per language, each listing both versions, as Google asks for translated pages.
+  const both = (path: string, lastModified?: string): MetadataRoute.Sitemap => {
+    const ml = `${SITE_URL}/ml${path}`;
+    const en = `${SITE_URL}/en${path}`;
+    return [ml, en].map((url) => ({ url, lastModified, alternates: { languages: { ml, en, "x-default": ml } } }));
+  };
 
   return [
-    both("", { priority: 1 }),
-    both("/books", { priority: 0.9 }),
-    both("/collections"),
-    both("/journal"),
-    both("/events"),
-    both("/about"),
-    both("/how-to-order"),
-    ...books.map((b) => both(`/books/${b.slug}`, { lastModified: b.updated_at, priority: 0.8 })),
-    ...collections.map((c) => both(`/collections/${c.slug}`)),
-    ...events.map((e) => both(`/events/${e.slug}`)),
-    ...(posts ?? []).map((p) => both(`/journal/${p.slug}`, { lastModified: p.updated })),
+    ...["", "/books", "/collections", "/journal", "/events", "/about", "/how-to-order"].flatMap((p) => both(p)),
+    ...books.flatMap((b) => both(`/books/${b.slug}`, b.updated_at)),
+    ...collections.flatMap((c) => both(`/collections/${c.slug}`)),
+    ...events.flatMap((e) => both(`/events/${e.slug}`)),
+    // Posts are written in Malayalam only; the /en address is a copy with /ml as its canonical.
+    ...(posts ?? []).map((p) => ({ url: `${SITE_URL}/ml/journal/${p.slug}`, lastModified: p.updated })),
   ];
 }

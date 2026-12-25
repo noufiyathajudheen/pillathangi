@@ -5,15 +5,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { getDictionary, isLocale, LOCALES } from "@/i18n/dictionaries";
-import { getBook, getBooks, getSettings } from "@/lib/data";
+import { bookDescription, bookLd, bookTitle, breadcrumbLd, ldHtml, pageMetadata } from "@/lib/seo";
+import { getBook, getBooks, getReviews, getSettings } from "@/lib/data";
 import { contributorName, pick, primaryTitle, secondaryTitle } from "@/lib/format";
 import { storageUrl } from "@/lib/supabase/env";
-import { SITE_URL } from "@/lib/site";
 import { BookCover } from "@/components/book/book-cover";
 import { BuyBox } from "@/components/book/buy-box";
 import { BookTabs } from "@/components/book/book-tabs";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
-import type { Book, Locale } from "@/lib/types";
 
 export async function generateStaticParams() {
   const books = await getBooks();
@@ -24,42 +23,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/books/[s
   const { locale, slug } = await params;
   const book = isLocale(locale) ? await getBook(slug) : null;
   if (!book || !isLocale(locale)) return {};
-  const title = primaryTitle(locale, book);
-  const description = (pick(locale, book.description_ml, book.description_en) ?? "").slice(0, 160);
-  const cover = storageUrl(book.cover_path);
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}/books/${slug}`,
-      languages: { ml: `/ml/books/${slug}`, en: `/en/books/${slug}` },
-    },
-    openGraph: { title, description, type: "book", images: cover ? [cover] : undefined },
-  };
-}
-
-function jsonLd(book: Book, locale: Locale) {
-  const authors = book.contributors.filter((c) => c.role === "author");
-  const translators = book.contributors.filter((c) => c.role === "translator");
-  return {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: book.title_ml,
-    alternateName: book.title_en ?? undefined,
-    inLanguage: "ml",
-    url: `${SITE_URL}/${locale}/books/${book.slug}`,
-    image: storageUrl(book.cover_path) ?? undefined,
-    author: authors.map((a) => ({ "@type": "Person", name: a.name_en ?? a.name_ml })),
-    translator: translators.map((a) => ({ "@type": "Person", name: a.name_en ?? a.name_ml })),
-    numberOfPages: book.editions[0]?.pages ?? undefined,
-    publisher: { "@type": "Organization", name: "Pillathaangi Pothakam" },
-    offers: book.editions.map((e) => ({
-      "@type": "Offer",
-      price: e.price_inr,
-      priceCurrency: "INR",
-      availability: e.in_stock && book.status === "available" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    })),
-  };
+  return pageMetadata({
+    locale,
+    path: `/books/${slug}`,
+    title: bookTitle(locale, book),
+    description: bookDescription(locale, book),
+    image: storageUrl(book.cover_path),
+    type: "book",
+  });
 }
 
 // The page shell renders at once; the part that reads the URL streams in behind a placeholder.
@@ -78,7 +49,7 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
   if (!book) notFound();
 
   const t = getDictionary(locale);
-  const settings = await getSettings();
+  const [settings, { reviews, summary }] = await Promise.all([getSettings(), getReviews(book.id)]);
   const second = secondaryTitle(locale, book);
   const subtitle = pick(locale, book.subtitle_ml, book.subtitle_en);
   const description = pick(locale, book.description_ml, book.description_en);
@@ -96,7 +67,16 @@ async function BookContent({ params }: { params: PageProps<"/[locale]/books/[slu
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(book, locale)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={ldHtml(
+          bookLd(locale, book, reviews, summary),
+          breadcrumbLd(locale, [
+            { name: t.book.breadcrumbBooks, path: "/books" },
+            ...(book.collection
+              ? [{ name: pick(locale, book.collection.name_ml, book.collection.name_en), path: `/collections/${book.collection.slug}` }]
+              : []),
+            { name: primaryTitle(locale, book), path: `/books/${book.slug}` },
+          ]),
+        )}
       />
       <div className="container-page pt-6 pb-24">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-sm">
