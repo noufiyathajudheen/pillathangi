@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "catalogue",
+  "theme": "newsprint",
+  "axes": "light/slab-serif/cool",
+  "hero": "counter",
+  "nav": "banner-sticky-search",
+  "footer": "colophon",
+  "imagery": "product",
+  "photos": 0,
+  "entry": "book-of-the-month listing",
+  "sections": [
+   "hero",
+   "new-titles",
+   "collections-index",
+   "journal",
+   "ordering-band",
+   "footer"
+  ],
+  "signature": "the book of the month as a printed listing",
+  "waived": [
+   "44c",
+   "77",
+   "78",
+   "59",
+   "49b"
+  ],
+  "prompt": "book publication application, professional, not funky",
+  "date": "2026-12-17"
+ }
+]
